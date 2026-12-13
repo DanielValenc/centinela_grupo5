@@ -1,0 +1,2 @@
+class AnomalyScore:
+    pass

@@ -1,0 +1,2 @@
+class FindSimilarIncidentsUseCase:
+    pass

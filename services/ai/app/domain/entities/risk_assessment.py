@@ -1,0 +1,2 @@
+class RiskAssessment:
+    pass
