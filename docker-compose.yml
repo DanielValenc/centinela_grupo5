@@ -1,0 +1,10 @@
+# Broker local para probar el simulador de forma independiente.
+# Cuando el esqueleto (TG-18) esté en dev, se usa el broker de su Docker Compose.
+services:
+  mosquitto:
+    image: eclipse-mosquitto:2.0
+    container_name: testigo-mosquitto
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
