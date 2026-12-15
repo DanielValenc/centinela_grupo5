@@ -1,19 +1,11 @@
-# TESTIGO - Grupo 5
+# Testigo
 
-Sistema de monitoreo estructural para viviendas adyacentes a obras subterráneas.
-Mide el estado de la casa **antes, durante y después** de la excavación y genera evidencia técnica inalterable.
+Sistema de monitoreo estructural para las obras del Metro de Quito. Sensores y una app móvil vigilan estaciones, túneles y casas vecinas a la obra, avisan con un semáforo de riesgo y dejan evidencia inalterable. Objetivo: evitar el próximo Solanda.
 
-## Contexto
-Cerca de 300 viviendas en Solanda (sur de Quito) presentan hundimientos y fisuras desde 2017, atribuidos a la construcción del Metro de Quito.
-Las aseguradoras rechazaron las indemnizaciones porque no existía un registro estructural previo. Sin un "antes" medido no se puede demostrar el "después".
+> Proyecto final de Dispositivos Móviles · Ingeniería en Sistemas de Información · Universidad Central del Ecuador · Grupo 5
 
-## Objetivo
-Una app móvil integrada con sensores IoT, IA, web scraping y blockchain que monitorea la vivienda en tiempo real, alerta con un **semáforo de riesgo** (verde / amarillo / rojo) y sella cada medición con hash y marca de tiempo.
+## Enfoque actual
 
-<<<<<<< Updated upstream
-## Módulos y carpetas
-| Carpeta | Contenido | Tecnología |
-=======
 Desde 2017, cientos de viviendas de Solanda (sur de Quito) presentan fisuras y hundimientos que sus moradores atribuyen al Metro. Sin un registro del estado de las estructuras antes de la obra ni mediciones continuas, la causa del daño queda abierta a disputa durante años.
 
 Testigo mide antes, durante y después de la excavación:
@@ -87,35 +79,18 @@ Diagrama, eventos y reglas de comunicación: [Arquitectura de microservicios](ht
 ## Equipo (Grupo 5)
 
 | Integrante | GitHub | Correo |
->>>>>>> Stashed changes
 |---|---|---|
-| `app/` | App móvil: semáforo, historial, alertas, cámara de fisuras | React Native + Expo |
-| `hardware/` | Nodo sensor: lecturas de fisura, inclinación y vibración | ESP32 + MPU-6050 |
-| `backend/` | Ingesta MQTT, scraping (INAMHI, Instituto Geofísico), OpenCV, anomalías | Por definir |
-| `blockchain/` | Contrato inteligente para sellar hashes y simular pago paramétrico | Solidity + Sepolia |
-| `design/` | Prototipo Figma, identidad visual, Atomic Design | Figma |
-| `docs/` | Documento del proyecto (`Testigo.docx`) y entregables | — |
+| Nicolás Caiza | [Wotklaus](https://github.com/Wotklaus) | nacaizag@uce.edu.ec |
+| Karen García | [KarenGarciaDev](https://github.com/KarenGarciaDev) | kagarciab@uce.edu.ec |
+| Daniel Valencia | [DanielValenc](https://github.com/DanielValenc) | devalenciat@uce.edu.ec |
+| Jair Folleco | [Jettro12](https://github.com/Jettro12) | jffolleco@uce.edu.ec |
 
-## Identidad visual (resumen)
-- Fondo `#16181A` · Tarjetas `#24272A` · Elevación `#32363A`
-- Texto `#FFFFFF` / secundario `#A8ADB3`
-- Crítico y marca `#FF4B2B` · Observación `#F5B700` · Estable `#2FBF71`
-- Tipografías: Archivo Black (títulos), DM Sans (texto), IBM Plex Mono (datos técnicos)
+## Flujo de ramas
 
-## Equipo y ramas
-| Integrante | Rama |
-|---|---|
-| Integrante 1 | `feature/nombre1` |
-| Integrante 2 | `feature/nombre2` |
-| Integrante 3 | `feature/nombre3` |
-| Integrante 4 | `feature/nombre4` |
+```
+feature/*  →  dev  →  QA  →  main
+```
 
-<<<<<<< Updated upstream
-Ver [CONTRIBUTING.md](CONTRIBUTING.md) para el flujo de trabajo.
-
-## Limitaciones
-La app orienta; no reemplaza la inspección de un profesional. Ante una emergencia, llamar al 911.
-=======
 | Rama | Uso | Qué se ejecuta |
 |---|---|---|
 | `feature/*` | Trabajo de cada tarea, creada desde `dev` (por ejemplo `feature/TG-31-actualizar-readme`) | — |
@@ -145,4 +120,3 @@ Detalle de la estructura: [Estructura de carpetas](https://uce-team-ndyuvdu6.atl
 - [Arranque: cómo levantar el proyecto en local](https://uce-team-ndyuvdu6.atlassian.net/wiki/spaces/TG/pages/9437244/Arranque)
 - [Contrato de eventos](https://uce-team-ndyuvdu6.atlassian.net/wiki/spaces/TG/pages/9207883/Contrato+de+eventos)
 - Repositorio: https://github.com/DanielValenc/testigo_grupo5
->>>>>>> Stashed changes
