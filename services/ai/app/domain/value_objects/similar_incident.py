@@ -1,0 +1,2 @@
+class SimilarIncident:
+    pass
