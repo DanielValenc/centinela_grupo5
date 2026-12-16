@@ -15,4 +15,13 @@ El CSV de Datos Abiertos Ecuador contiene totales mensuales del INAMHI hasta 201
 
 Scrapy consulta la tabla de los últimos 50 eventos del IG-EPN. Conserva una fila por ID dentro de cada descarga, sin filtro geográfico. Cada JSON incluye la URL de la fuente y fecha de descarga en UTC-5. Las salidas quedan junto a estos módulos en datos/inamhi/ y datos/sismos/ y se excluyen de Git.
 
-Este prototipo se ejecuta manualmente y es independiente del simulador MQTT. Quedan pendientes la lluvia actual, la ejecución horaria, la recuperación del último dato con indicador de desactualización y la integración con services/external-data.
+El simulador MQTT sigue siendo independiente. Quedan pendientes las observaciones horarias oficiales y la integración con services/external-data.
+
+## Precipitación horaria estimada
+
+    python -m simulator.external_data.scraper_openmeteo
+    python -m simulator.external_data.scraper_openmeteo --punto -0.1783 -78.4877 --cada-hora
+
+La primera opción consulta Iñaquito una vez. La segunda acepta latitud y longitud, consulta inmediatamente y repite cada hora mientras la terminal permanezca activa. Ctrl+C detiene el proceso. Este modo solo automatiza Open-Meteo.
+
+[Open-Meteo](https://open-meteo.com/en/docs) proporciona estimaciones de modelos. Cada registro indica el final de una hora completa (UTC-5) y su total en mm. Se conservan 24 horas. null significa dato ausente. Los archivos se guardan junto al módulo en datos/openmeteo/ por coordenadas. Si falla la API o falta la última hora, se guarda una copia del último resultado válido del mismo punto con desactualizado=true y la fecha original de consulta. Sin respaldo se informa del fallo. La lluvia histórica oficial permanece separada.
