@@ -1,0 +1,2 @@
+class RiesgoEvaluado:
+    pass

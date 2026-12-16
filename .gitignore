@@ -1,3 +1,16 @@
-node_modules
-dist
+# Node
+node_modules/
+dist/
+coverage/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Entorno
 .env
+
+# IDE
+.idea/

@@ -1,0 +1,2 @@
+class DetectAnomalyUseCase:
+    pass

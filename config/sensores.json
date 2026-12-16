@@ -1,7 +1,0 @@
-{
-  "sensors": [
-    { "sensorId": "SIM-INC-001", "measurementType": "inclinacion" },
-    { "sensorId": "SIM-VIB-001", "measurementType": "vibracion" },
-    { "sensorId": "SIM-FIS-001", "measurementType": "fisura" }
-  ]
-}
