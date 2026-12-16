@@ -16,11 +16,11 @@ Testigo mide antes, durante y después de la excavación:
 
 La app traduce los datos en un semáforo de riesgo con tres estados, con alertas push:
 
-| Estado | Significado |
-|---|---|
-| **Estable** | Las lecturas están dentro de lo esperado. |
-| **En observación** | Hay cambios que requieren seguimiento. |
-| **Crítico** | Hay un riesgo que requiere atención inmediata. |
+| Estado             | Significado                                    |
+| ------------------ | ---------------------------------------------- |
+| **Estable**        | Las lecturas están dentro de lo esperado.      |
+| **En observación** | Hay cambios que requieren seguimiento.         |
+| **Crítico**        | Hay un riesgo que requiere atención inmediata. |
 
 > Testigo orienta; no reemplaza la inspección de un profesional ni determina la causa de un daño. Ante una emergencia, llamar al 911.
 
@@ -28,26 +28,26 @@ La app traduce los datos en un semáforo de riesgo con tres estados, con alertas
 
 La app adapta su contenido según quién la usa. Hay tres roles:
 
-| Rol | Qué hace en Testigo |
-|---|---|
-| **Vecino** | Consulta el estado (semáforo) de su vivienda y recibe alertas. |
-| **Inspector** | Registra inspecciones en campo y deja evidencia de lo observado. |
+| Rol                     | Qué hace en Testigo                                                                       |
+| ----------------------- | ----------------------------------------------------------------------------------------- |
+| **Vecino**              | Consulta el estado (semáforo) de su vivienda y recibe alertas.                            |
+| **Inspector**           | Registra inspecciones en campo y deja evidencia de lo observado.                          |
 | **Responsable de obra** | Sigue el estado de estaciones, túneles y puntos monitoreados, y recibe alertas de riesgo. |
 
 ## Stack tecnológico
 
-| Capa | Tecnología |
-|---|---|
-| App móvil | React Native, Expo y TypeScript (Android, iOS y web) |
-| API Gateway y servicios | NestJS con TypeScript |
-| Inteligencia artificial | Python con FastAPI (Isolation Forest y embeddings) |
-| Mensajería | RabbitMQ |
-| IoT | Broker MQTT; sensores comerciales y simulador de lecturas |
-| Datos | PostgreSQL en Supabase, Qdrant (base vectorial) y Redis |
-| Datos externos | Scraping y APIs del INAMHI y del Instituto Geofísico |
-| Blockchain | Solidity en Polygon Amoy |
-| Analítica | PostHog |
-| Calidad y despliegue | GitHub Actions, SonarQube, Docker y Azure Container Apps |
+| Capa                    | Tecnología                                                |
+| ----------------------- | --------------------------------------------------------- |
+| App móvil               | React Native, Expo y TypeScript (Android, iOS y web)      |
+| API Gateway y servicios | NestJS con TypeScript                                     |
+| Inteligencia artificial | Python con FastAPI (Isolation Forest y embeddings)        |
+| Mensajería              | RabbitMQ                                                  |
+| IoT                     | Broker MQTT; sensores comerciales y simulador de lecturas |
+| Datos                   | PostgreSQL en Supabase, Qdrant (base vectorial) y Redis   |
+| Datos externos          | Scraping y APIs del INAMHI y del Instituto Geofísico      |
+| Blockchain              | Solidity en Polygon Amoy                                  |
+| Analítica               | PostHog                                                   |
+| Calidad y despliegue    | GitHub Actions, SonarQube, Docker y Azure Container Apps  |
 
 Detalle y justificación de cada decisión: [Stack tecnológico](https://uce-team-ndyuvdu6.atlassian.net/wiki/spaces/TG/pages/9437204/Stack+tecnol+gico)
 
@@ -55,16 +55,16 @@ Detalle y justificación de cada decisión: [Stack tecnológico](https://uce-tea
 
 Un microservicio por contexto DDD, cada uno con arquitectura hexagonal por dentro. La app solo habla con el API Gateway.
 
-| Servicio | Responsabilidad |
-|---|---|
-| API Gateway | Recibe las peticiones de la app y las enruta |
-| Usuarios | Perfil, rol y vista adaptativa por edad |
-| Monitoreo | Puntos monitoreados, línea base e ingesta de lecturas |
-| IA | Detección de anomalías y búsqueda de incidentes parecidos |
-| Alertas | Semáforo de riesgo y notificaciones |
-| Inspección | Registro de inspecciones en campo |
-| Evidencia | Hash, sello en blockchain, verificación y reporte |
-| Datos externos | Lluvias (INAMHI) y sismos (Instituto Geofísico) |
+| Servicio       | Responsabilidad                                           |
+| -------------- | --------------------------------------------------------- |
+| API Gateway    | Recibe las peticiones de la app y las enruta              |
+| Usuarios       | Perfil, rol y vista adaptativa por edad                   |
+| Monitoreo      | Puntos monitoreados, línea base e ingesta de lecturas     |
+| IA             | Detección de anomalías y búsqueda de incidentes parecidos |
+| Alertas        | Semáforo de riesgo y notificaciones                       |
+| Inspección     | Registro de inspecciones en campo                         |
+| Evidencia      | Hash, sello en blockchain, verificación y reporte         |
+| Datos externos | Lluvias (INAMHI) y sismos (Instituto Geofísico)           |
 
 Los servicios se comunican por HTTPS/REST (app y Gateway), eventos en RabbitMQ y lecturas MQTT de los sensores. Cada servicio tiene su propio esquema en PostgreSQL.
 
@@ -78,12 +78,12 @@ Diagrama, eventos y reglas de comunicación: [Arquitectura de microservicios](ht
 
 ## Equipo (Grupo 5)
 
-| Integrante | GitHub | Correo |
-|---|---|---|
-| Nicolás Caiza | [Wotklaus](https://github.com/Wotklaus) | nacaizag@uce.edu.ec |
-| Karen García | [KarenGarciaDev](https://github.com/KarenGarciaDev) | kagarciab@uce.edu.ec |
-| Daniel Valencia | [DanielValenc](https://github.com/DanielValenc) | devalenciat@uce.edu.ec |
-| Jair Folleco | [Jettro12](https://github.com/Jettro12) | jffolleco@uce.edu.ec |
+| Integrante      | GitHub                                              | Correo                 |
+| --------------- | --------------------------------------------------- | ---------------------- |
+| Nicolás Caiza   | [Wotklaus](https://github.com/Wotklaus)             | nacaizag@uce.edu.ec    |
+| Karen García    | [KarenGarciaDev](https://github.com/KarenGarciaDev) | kagarciab@uce.edu.ec   |
+| Daniel Valencia | [DanielValenc](https://github.com/DanielValenc)     | devalenciat@uce.edu.ec |
+| Jair Folleco    | [Jettro12](https://github.com/Jettro12)             | jffolleco@uce.edu.ec   |
 
 ## Flujo de ramas
 
@@ -91,12 +91,12 @@ Diagrama, eventos y reglas de comunicación: [Arquitectura de microservicios](ht
 feature/*  →  dev  →  QA  →  main
 ```
 
-| Rama | Uso | Qué se ejecuta |
-|---|---|---|
-| `feature/*` | Trabajo de cada tarea, creada desde `dev` (por ejemplo `feature/TG-31-actualizar-readme`) | — |
-| `dev` | Integración de las funcionalidades terminadas | Pruebas unitarias |
-| `QA` | Revisión de calidad antes de liberar | SonarQube |
-| `main` | Versión estable | Despliegue |
+| Rama        | Uso                                                                                       | Qué se ejecuta    |
+| ----------- | ----------------------------------------------------------------------------------------- | ----------------- |
+| `feature/*` | Trabajo de cada tarea, creada desde `dev` (por ejemplo `feature/TG-31-actualizar-readme`) | —                 |
+| `dev`       | Integración de las funcionalidades terminadas                                             | Pruebas unitarias |
+| `QA`        | Revisión de calidad antes de liberar                                                      | SonarQube         |
+| `main`      | Versión estable                                                                           | Despliegue        |
 
 Todo cambio entra por Pull Request y enlaza su ticket de Jira (por ejemplo, `TG-31`). Nadie hace commit directo a `dev`, `QA` ni `main`.
 
