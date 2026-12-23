@@ -136,6 +136,8 @@ services:
       REDIS_URL: "redis://redis:6379"
       MQTT_HOST: "mosquitto"
       MQTT_PORT: "1883"
+      MQTT_USERNAME: "${MONITORING_MQTT_USERNAME:?cópiala de .env.example a tu .env}"
+      MQTT_PASSWORD: "${MONITORING_MQTT_PASSWORD:?cópiala de .env.example a tu .env}"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
       THRESHOLD_INCLINATION_YELLOW: "0.3"
       THRESHOLD_INCLINATION_RED: "0.6"

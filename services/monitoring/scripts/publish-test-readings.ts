@@ -3,7 +3,8 @@
  * inside the requested traffic light band.
  *
  * Usage: npm run publish:test-readings -- <pointId> [green|yellow|red]
- * Needs MQTT_HOST, MQTT_PORT and the THRESHOLD_* variables (read from .env if present).
+ * Needs MQTT_HOST, MQTT_PORT, MQTT_USERNAME, MQTT_PASSWORD and the THRESHOLD_* variables
+ * (read from .env if present).
  */
 import { connectAsync } from 'mqtt';
 import { MEASUREMENT_TYPES } from '../src/domain/value-objects/measurement-type';
@@ -26,7 +27,8 @@ async function main(): Promise<void> {
   }
 
   const thresholds = loadThresholds();
-  const client = await connectAsync(loadMqttConfig().url);
+  const { url, username, password } = loadMqttConfig();
+  const client = await connectAsync(url, { username, password });
 
   for (const type of MEASUREMENT_TYPES) {
     const reading = {
