@@ -6,8 +6,8 @@ services:
     restart: unless-stopped
     environment:
       POSTGRES_DB: centinela
-      POSTGRES_USER: centinela
-      POSTGRES_PASSWORD: centinela
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
     ports:
       - "5432:5432"
     volumes:
@@ -15,7 +15,7 @@ services:
       - ./infra/postgres/init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       # Por TCP: durante la inicialización PostgreSQL solo escucha en el socket local.
-      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "centinela", "-d", "centinela"]
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "${POSTGRES_USER:?cópiala de .env.example a tu .env}", "-d", "centinela"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -37,8 +37,8 @@ services:
     image: rabbitmq:4-management
     restart: unless-stopped
     environment:
-      RABBITMQ_DEFAULT_USER: centinela
-      RABBITMQ_DEFAULT_PASS: centinela
+      RABBITMQ_DEFAULT_USER: "${RABBITMQ_USER:?cópiala de .env.example a tu .env}"
+      RABBITMQ_DEFAULT_PASS: "${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}"
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -103,10 +103,10 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "centinela"
-      POSTGRES_PASSWORD: "centinela"
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "users"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
       - "3001:3001"
     depends_on:
@@ -123,13 +123,13 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "centinela"
-      POSTGRES_PASSWORD: "centinela"
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "monitoring"
       REDIS_URL: "redis://redis:6379"
       MQTT_HOST: "mosquitto"
       MQTT_PORT: "1883"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
       THRESHOLD_INCLINATION_YELLOW: "0.3"
       THRESHOLD_INCLINATION_RED: "0.6"
       THRESHOLD_VIBRATION_YELLOW: "5"
@@ -156,10 +156,10 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "centinela"
-      POSTGRES_PASSWORD: "centinela"
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "alerts"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
       - "3003:3003"
     depends_on:
@@ -176,10 +176,10 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "centinela"
-      POSTGRES_PASSWORD: "centinela"
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "inspection"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
       - "3004:3004"
     depends_on:
@@ -196,10 +196,10 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "centinela"
-      POSTGRES_PASSWORD: "centinela"
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "evidence"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
       - "3005:3005"
     depends_on:
@@ -216,10 +216,10 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "centinela"
-      POSTGRES_PASSWORD: "centinela"
+      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
+      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "external_data"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
       - "3006:3006"
     depends_on:
@@ -234,7 +234,7 @@ services:
     environment:
       PORT: "8000"
       QDRANT_URL: "http://qdrant:6333"
-      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
       - "8000:8000"
     depends_on:
