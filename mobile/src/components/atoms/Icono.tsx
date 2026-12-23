@@ -1,0 +1,26 @@
+import { Camera, ChevronLeft, CloudRain, House, LucideIcon, Map, ShieldCheck, TriangleAlert, User } from 'lucide-react-native';
+
+/** Íconos estilo Lucide de la línea gráfica (cuadrícula de 24 px, trazo de 2 px). */
+const ICONOS = {
+  atras: ChevronLeft,
+  inicio: House,
+  mapa: Map,
+  evidencia: ShieldCheck,
+  perfil: User,
+  lluvia: CloudRain,
+  camara: Camera,
+  alerta: TriangleAlert,
+} satisfies Record<string, LucideIcon>;
+
+export type NombreIcono = keyof typeof ICONOS;
+
+interface Props {
+  nombre: NombreIcono;
+  color: string;
+  size?: number;
+}
+
+export function Icono({ nombre, color, size = 24 }: Props) {
+  const Componente = ICONOS[nombre];
+  return <Componente color={color} size={size} strokeWidth={2} />;
+}
