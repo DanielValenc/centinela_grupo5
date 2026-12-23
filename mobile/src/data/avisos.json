@@ -1,0 +1,46 @@
+[
+  {
+    "id": "aviso-001",
+    "titulo": "Tu casa sigue tranquila",
+    "fecha": "2026-12-14T08:00:00-05:00",
+    "tono": "estable",
+    "icono": "inicio",
+    "destino": "mi-casa"
+  },
+  {
+    "id": "aviso-002",
+    "titulo": "Llovió fuerte en tu sector",
+    "detalle": "revisamos tu casa: todo bien",
+    "fecha": "2026-12-13T18:30:00-05:00",
+    "tono": "info",
+    "icono": "lluvia",
+    "destino": "mi-casa"
+  },
+  {
+    "id": "aviso-003",
+    "titulo": "Notamos un cambio pequeño",
+    "detalle": "lo seguimos de cerca",
+    "fecha": "2026-12-10T09:10:00-05:00",
+    "tono": "observacion",
+    "icono": "alerta",
+    "destino": "mi-casa"
+  },
+  {
+    "id": "aviso-004",
+    "titulo": "El inspector visitó tu casa",
+    "detalle": "se guardó como prueba",
+    "fecha": "2026-12-01T10:20:00-05:00",
+    "tono": "neutro",
+    "icono": "camara",
+    "destino": "pruebas"
+  },
+  {
+    "id": "aviso-005",
+    "titulo": "Tu vivienda fue validada",
+    "detalle": "ya la estamos vigilando",
+    "fecha": "2026-11-25T09:00:00-05:00",
+    "tono": "neutro",
+    "icono": "evidencia",
+    "destino": "mi-vivienda"
+  }
+]
