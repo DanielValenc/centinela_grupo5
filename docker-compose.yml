@@ -8,6 +8,13 @@ services:
       POSTGRES_DB: centinela
       POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
       POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      # Claves de los usuarios que crea infra/postgres/init/02-service-users.sh
+      USERS_DB_PASSWORD: "${USERS_DB_PASSWORD:?cópiala de .env.example a tu .env}"
+      MONITORING_DB_PASSWORD: "${MONITORING_DB_PASSWORD:?cópiala de .env.example a tu .env}"
+      ALERTS_DB_PASSWORD: "${ALERTS_DB_PASSWORD:?cópiala de .env.example a tu .env}"
+      INSPECTION_DB_PASSWORD: "${INSPECTION_DB_PASSWORD:?cópiala de .env.example a tu .env}"
+      EVIDENCE_DB_PASSWORD: "${EVIDENCE_DB_PASSWORD:?cópiala de .env.example a tu .env}"
+      EXTERNAL_DATA_DB_PASSWORD: "${EXTERNAL_DATA_DB_PASSWORD:?cópiala de .env.example a tu .env}"
     ports:
       - "5432:5432"
     volumes:
@@ -103,8 +110,8 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      POSTGRES_USER: "centinela_users"
+      POSTGRES_PASSWORD: "${USERS_DB_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "users"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
@@ -123,8 +130,8 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      POSTGRES_USER: "centinela_monitoring"
+      POSTGRES_PASSWORD: "${MONITORING_DB_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "monitoring"
       REDIS_URL: "redis://redis:6379"
       MQTT_HOST: "mosquitto"
@@ -156,8 +163,8 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      POSTGRES_USER: "centinela_alerts"
+      POSTGRES_PASSWORD: "${ALERTS_DB_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "alerts"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
@@ -176,8 +183,8 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      POSTGRES_USER: "centinela_inspection"
+      POSTGRES_PASSWORD: "${INSPECTION_DB_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "inspection"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
@@ -196,8 +203,8 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      POSTGRES_USER: "centinela_evidence"
+      POSTGRES_PASSWORD: "${EVIDENCE_DB_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "evidence"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
@@ -216,8 +223,8 @@ services:
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
       POSTGRES_DB: "centinela"
-      POSTGRES_USER: "${POSTGRES_USER:?cópiala de .env.example a tu .env}"
-      POSTGRES_PASSWORD: "${POSTGRES_PASSWORD:?cópiala de .env.example a tu .env}"
+      POSTGRES_USER: "centinela_external_data"
+      POSTGRES_PASSWORD: "${EXTERNAL_DATA_DB_PASSWORD:?cópiala de .env.example a tu .env}"
       POSTGRES_SCHEMA: "external_data"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
     ports:
