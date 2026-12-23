@@ -1,7 +1,7 @@
 """Formato de las lecturas que Monitoreo recibe por MQTT.
 
 El contrato lo define el consumidor (services/monitoring, ReadingConsumer):
-- Tópico: testigo/points/{pointId}/readings
+- Tópico: centinela/points/{pointId}/readings
 - Cuerpo JSON: sensorId, type, value y timestamp (ISO 8601 o milisegundos epoch).
 """
 import json
@@ -31,7 +31,7 @@ def is_valid_id(identifier: str) -> bool:
 def readings_topic(point_id: str) -> str:
     if not is_valid_id(point_id):
         raise ValueError(f"Identificador de punto inválido: {point_id!r}")
-    return f"testigo/points/{point_id}/readings"
+    return f"centinela/points/{point_id}/readings"
 
 
 def to_payload(reading: Reading) -> str:

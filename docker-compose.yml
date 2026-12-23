@@ -1,12 +1,12 @@
-name: testigo
+name: centinela
 
 services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_DB: testigo
-      POSTGRES_USER: testigo
-      POSTGRES_PASSWORD: testigo
+      POSTGRES_DB: centinela
+      POSTGRES_USER: centinela
+      POSTGRES_PASSWORD: centinela
     ports:
       - "5432:5432"
     volumes:
@@ -21,8 +21,8 @@ services:
   rabbitmq:
     image: rabbitmq:4-management
     environment:
-      RABBITMQ_DEFAULT_USER: testigo
-      RABBITMQ_DEFAULT_PASS: testigo
+      RABBITMQ_DEFAULT_USER: centinela
+      RABBITMQ_DEFAULT_PASS: centinela
     ports:
       - "5672:5672"
       - "15672:15672"
@@ -62,11 +62,11 @@ services:
       PORT: "3001"
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: "testigo"
-      POSTGRES_USER: "testigo"
-      POSTGRES_PASSWORD: "testigo"
+      POSTGRES_DB: "centinela"
+      POSTGRES_USER: "centinela"
+      POSTGRES_PASSWORD: "centinela"
       POSTGRES_SCHEMA: "users"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
     ports:
       - "3001:3001"
     depends_on:
@@ -79,14 +79,14 @@ services:
       PORT: "3002"
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: "testigo"
-      POSTGRES_USER: "testigo"
-      POSTGRES_PASSWORD: "testigo"
+      POSTGRES_DB: "centinela"
+      POSTGRES_USER: "centinela"
+      POSTGRES_PASSWORD: "centinela"
       POSTGRES_SCHEMA: "monitoring"
       REDIS_URL: "redis://redis:6379"
       MQTT_HOST: "mosquitto"
       MQTT_PORT: "1883"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
       THRESHOLD_INCLINATION_YELLOW: "0.3"
       THRESHOLD_INCLINATION_RED: "0.6"
       THRESHOLD_VIBRATION_YELLOW: "5"
@@ -107,11 +107,11 @@ services:
       PORT: "3003"
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: "testigo"
-      POSTGRES_USER: "testigo"
-      POSTGRES_PASSWORD: "testigo"
+      POSTGRES_DB: "centinela"
+      POSTGRES_USER: "centinela"
+      POSTGRES_PASSWORD: "centinela"
       POSTGRES_SCHEMA: "alerts"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
     ports:
       - "3003:3003"
     depends_on:
@@ -124,11 +124,11 @@ services:
       PORT: "3004"
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: "testigo"
-      POSTGRES_USER: "testigo"
-      POSTGRES_PASSWORD: "testigo"
+      POSTGRES_DB: "centinela"
+      POSTGRES_USER: "centinela"
+      POSTGRES_PASSWORD: "centinela"
       POSTGRES_SCHEMA: "inspection"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
     ports:
       - "3004:3004"
     depends_on:
@@ -141,11 +141,11 @@ services:
       PORT: "3005"
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: "testigo"
-      POSTGRES_USER: "testigo"
-      POSTGRES_PASSWORD: "testigo"
+      POSTGRES_DB: "centinela"
+      POSTGRES_USER: "centinela"
+      POSTGRES_PASSWORD: "centinela"
       POSTGRES_SCHEMA: "evidence"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
     ports:
       - "3005:3005"
     depends_on:
@@ -158,11 +158,11 @@ services:
       PORT: "3006"
       POSTGRES_HOST: "postgres"
       POSTGRES_PORT: "5432"
-      POSTGRES_DB: "testigo"
-      POSTGRES_USER: "testigo"
-      POSTGRES_PASSWORD: "testigo"
+      POSTGRES_DB: "centinela"
+      POSTGRES_USER: "centinela"
+      POSTGRES_PASSWORD: "centinela"
       POSTGRES_SCHEMA: "external_data"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
     ports:
       - "3006:3006"
     depends_on:
@@ -174,7 +174,7 @@ services:
     environment:
       PORT: "8000"
       QDRANT_URL: "http://qdrant:6333"
-      RABBITMQ_URL: "amqp://testigo:testigo@rabbitmq:5672"
+      RABBITMQ_URL: "amqp://centinela:centinela@rabbitmq:5672"
     ports:
       - "8000:8000"
     depends_on:

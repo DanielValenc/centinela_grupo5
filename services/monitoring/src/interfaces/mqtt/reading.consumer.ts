@@ -3,11 +3,11 @@ import { IngestReadingUseCase } from '../../application/use-cases/ingest-reading
 import { ReadingProps } from '../../domain/value-objects/reading';
 import { MqttReadingSubscriber } from '../../infrastructure/mqtt/mqtt-reading.subscriber';
 
-export const READINGS_TOPIC_FILTER = 'testigo/points/+/readings';
-const READINGS_TOPIC_PATTERN = /^testigo\/points\/([^/]+)\/readings$/;
+export const READINGS_TOPIC_FILTER = 'centinela/points/+/readings';
+const READINGS_TOPIC_PATTERN = /^centinela\/points\/([^/]+)\/readings$/;
 
 export function readingsTopic(pointId: string): string {
-  return `testigo/points/${pointId}/readings`;
+  return `centinela/points/${pointId}/readings`;
 }
 
 @Injectable()
