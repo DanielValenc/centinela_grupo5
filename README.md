@@ -3,8 +3,6 @@
 Tu casa te avisa. Centinela vigila las viviendas las 24 horas con sensores y una central en la casa, usa IA para detectar lecturas anormales y muestra el resultado en una barra de riesgo (bajo, medio o alto) con lo que hay que hacer. Cada alerta queda sellada en blockchain con fecha y hora.
 
 > Proyecto final de Dispositivos Móviles · Ingeniería en Sistemas de Información · Universidad Central del Ecuador · Grupo 5
->
-> Antes de ampliar su enfoque, el proyecto se llamó Testigo.
 
 ## Enfoque actual
 
@@ -40,18 +38,20 @@ Los sensores se compran, no se fabrican. Para la demostración se usan una maque
 | Nivel            | Qué hace la familia                       |
 | ---------------- | ----------------------------------------- |
 | **Riesgo bajo**  | No hay que hacer nada.                    |
-| **Riesgo medio** | Estar atenta; se avisa al técnico.        |
+| **Riesgo medio** | Estar atenta; se avisa al residente.      |
 | **Riesgo alto**  | Salir a un lugar seguro y llamar al 911.  |
 
 ## Roles del sistema
 
 La app adapta su contenido según quién la usa.
 
-| Rol               | Qué hace en Centinela                                                |
-| ----------------- | -------------------------------------------------------------------- |
-| **Residente**     | Ve cómo está su casa y recibe alertas.                               |
-| **Técnico**       | Evalúa la casa, instala los sensores, la activa y atiende alertas.   |
-| **Administrador** | Ve todas las viviendas de su conjunto u obra (por confirmar).        |
+| Rol           | Qué hace en Centinela                                                                                                            |
+| ------------- | -------------------------------------------------------------------------------------------------------------------------------- |
+| **Residente** | Se registra, ve solo su casa y recibe los avisos y las alertas.                                                                  |
+| **Técnico**   | Evalúa la casa, instala los sensores, la activa y hace las visitas que le asignan. Ve solo esas casas y no recibe las alertas.   |
+| **Empresa**   | Es el administrador de la aplicación: ve todas las viviendas, crea las cuentas de los técnicos y asigna las visitas.             |
+
+El administrador de conjunto queda para la segunda etapa.
 
 ## Stack tecnológico
 
@@ -63,7 +63,7 @@ La app adapta su contenido según quién la usa.
 | API Gateway y servicios | NestJS con TypeScript                                                            |
 | Inteligencia artificial | Python con FastAPI (Isolation Forest y embeddings)                               |
 | Mensajería              | RabbitMQ                                                                         |
-| IoT                     | MQTT con Mosquitto; central de la casa (ESP32 o Raspberry Pi, por definir)       |
+| IoT                     | MQTT con Mosquitto; central de la casa: ESP32 con batería de respaldo            |
 | Simulador               | Python                                                                           |
 | Datos                   | PostgreSQL (Docker en local y Supabase en despliegue), Qdrant y Redis            |
 | Datos externos          | INAMHI, Open-Meteo y scraping del Instituto Geofísico                            |
@@ -94,7 +94,7 @@ Diagrama, eventos y reglas de comunicación: [Arquitectura de microservicios](ht
 
 ## Diseño y prototipo
 
-- [Prototipo en Figma (68 pantallas por rol)](https://www.figma.com/design/ty58pEW1ypdYkEpGQMfI98)
+- [Prototipo en Figma (121 pantallas por rol)](https://www.figma.com/design/ty58pEW1ypdYkEpGQMfI98)
 - [Mapa de flujo de pantallas (FigJam)](https://www.figma.com/board/GlBaroWTMMr8eogBffNpgg)
 - [Diagrama de stack (FigJam)](https://www.figma.com/board/JlhBuhHQDa6XwFjMBlz5sk)
 - [Diagrama de arquitectura (FigJam)](https://www.figma.com/board/uEA0J1ozSkM51tIGqqtuwX)

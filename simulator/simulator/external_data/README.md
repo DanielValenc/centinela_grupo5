@@ -1,6 +1,6 @@
-# TESTIGO · Datos externos
+# Centinela · Datos externos
 
-**TG-19** · Simulador de lluvia y sismos para el proyecto del Metro de Quito
+**TG-19** · Datos de lluvia y sismos para Centinela, seguridad para la vivienda ante deslizamientos, aluviones, inundaciones, desbordes y obras cercanas
 
 [Inicio rápido](#inicio-rápido) · [Fuentes](#fuentes) · [Consulta horaria](#consulta-horaria) · [Resultados](#resultados) · [Pruebas](#pruebas)
 

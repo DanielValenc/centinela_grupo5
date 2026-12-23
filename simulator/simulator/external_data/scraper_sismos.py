@@ -76,7 +76,7 @@ class SismosSpider(scrapy.Spider):
     name = "sismos_igepn"
     start_urls = [URL]
     custom_settings = {"ROBOTSTXT_OBEY": True, "DOWNLOAD_TIMEOUT": 30,
-                       "USER_AGENT": "ProyectoAcademicoTESTIGO/1.0"}
+                       "USER_AGENT": "ProyectoAcademicoCentinela/1.0"}
     archivo = None
 
     def parse(self, response):

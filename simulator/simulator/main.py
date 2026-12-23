@@ -68,7 +68,7 @@ def main() -> None:
         interval_seconds=config.interval_seconds,
     )
 
-    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="testigo-simulator")
+    client = mqtt.Client(mqtt.CallbackAPIVersion.VERSION2, client_id="centinela-simulator")
     client.on_connect = on_connect
     client.on_disconnect = on_disconnect
 
