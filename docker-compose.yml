@@ -74,10 +74,18 @@ services:
   mosquitto:
     image: eclipse-mosquitto:2
     restart: unless-stopped
+    command: ["sh", "/mosquitto/config/start.sh"]
+    environment:
+      # Con ellas start.sh crea los usuarios y sus permisos.
+      MONITORING_MQTT_USERNAME: "${MONITORING_MQTT_USERNAME:?cópiala de .env.example a tu .env}"
+      MONITORING_MQTT_PASSWORD: "${MONITORING_MQTT_PASSWORD:?cópiala de .env.example a tu .env}"
+      SIMULATOR_MQTT_USERNAME: "${SIMULATOR_MQTT_USERNAME:?cópiala de .env.example a tu .env}"
+      SIMULATOR_MQTT_PASSWORD: "${SIMULATOR_MQTT_PASSWORD:?cópiala de .env.example a tu .env}"
     ports:
       - "1883:1883"
     volumes:
       - ./infra/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./infra/mosquitto/start.sh:/mosquitto/config/start.sh:ro
     healthcheck:
       # Solo comprueba el puerto, así no depende de usuario ni clave.
       test: ["CMD", "nc", "-z", "-w", "3", "127.0.0.1", "1883"]
@@ -258,6 +266,8 @@ services:
     environment:
       MQTT_HOST: "mosquitto"
       MQTT_PORT: "1883"
+      MQTT_USERNAME: "${SIMULATOR_MQTT_USERNAME:?cópiala de .env.example a tu .env}"
+      MQTT_PASSWORD: "${SIMULATOR_MQTT_PASSWORD:?cópiala de .env.example a tu .env}"
     depends_on:
       mosquitto:
         condition: service_healthy

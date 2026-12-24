@@ -14,7 +14,7 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  # Servicios NestJS (Jest). Cada uno tiene su propio package.json.
+  # Servicios NestJS: compila y corre las pruebas (Jest). Cada uno tiene su propio package.json.
   jest:
     name: Jest - ${{ matrix.service }}
     runs-on: ubuntu-latest
@@ -43,6 +43,9 @@ jobs:
 
       - name: Instalar dependencias
         run: npm ci
+
+      - name: Compilar
+        run: npm run build
 
       - name: Ejecutar pruebas
         run: npm test
@@ -85,7 +88,7 @@ jobs:
       - name: Comprobar resultado
         run: |
           if [ "${{ needs.jest.result }}" != "success" ] || [ "${{ needs.pytest.result }}" != "success" ]; then
-            echo "Alguna prueba falló. Revisa los trabajos anteriores."
+            echo "Falló la compilación o alguna prueba. Revisa los trabajos anteriores."
             exit 1
           fi
-          echo "Todas las pruebas pasaron."
+          echo "Todos los servicios NestJS compilan y todas las pruebas pasaron."

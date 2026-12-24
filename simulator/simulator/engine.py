@@ -28,7 +28,7 @@ class SimulationOptions:
 
 
 def sensors_for_points(point_ids: Sequence[str]) -> list[SensorSpec]:
-    """Un sensor por tipo de medición en cada punto (mismos nombres que publish-test-readings)."""
+    """Un sensor por tipo de medición en cada punto."""
     return [
         SensorSpec(point_id=point_id, sensor_id=f"{type_}-sensor-1", type=type_)
         for point_id in point_ids
@@ -70,7 +70,7 @@ class SensorSimulator:
         self,
         options: SimulationOptions,
         thresholds: Mapping[str, Threshold],
-        publish: Callable[[str, str], None],
+        publish: Callable[[str, str], bool],
         rng: Optional[random.Random] = None,
         now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
         log: Callable[[str], None] = lambda message: None,
@@ -95,17 +95,17 @@ class SensorSimulator:
         return "green"
 
     def tick(self) -> list[Reading]:
-        """Una ronda. Devuelve las lecturas que se publicaron bien."""
+        """Una ronda. Devuelve las lecturas enviadas o en espera, no las perdidas."""
         bands = {point_id: self._next_band() for point_id in dict.fromkeys(s.point_id for s in self._options.sensors)}
         published = []
         for sensor in self._options.sensors:
             value = value_in_band(sensor.type, bands[sensor.point_id], self._thresholds, self._rng)
             reading = Reading(sensor.point_id, sensor.sensor_id, sensor.type, value, self._now())
             try:
-                self._publish(readings_topic(reading.point_id), to_payload(reading))
-                published.append(reading)
+                if self._publish(readings_topic(reading.point_id), to_payload(reading)):
+                    published.append(reading)
             except Exception as error:  # un sensor que falla no detiene a los demás
-                self._log(f"No se pudo publicar la lectura de {sensor.sensor_id} ({sensor.point_id}): {error}")
+                self._log(f"Se perdió la lectura de {sensor.sensor_id} ({sensor.point_id}): {error}")
         return published
 
     def run(self, stop: threading.Event, max_ticks: Optional[int] = None) -> int:

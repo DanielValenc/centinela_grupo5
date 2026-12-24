@@ -7,8 +7,7 @@
     "build": "nest build",
     "start": "node dist/main.js",
     "start:dev": "nest start --watch",
-    "test": "jest",
-    "publish:test-readings": "node --env-file-if-exists=.env -r ts-node/register scripts/publish-test-readings.ts"
+    "test": "jest"
   },
   "dependencies": {
     "@nestjs/common": "^11.1.0",
