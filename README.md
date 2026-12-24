@@ -123,6 +123,175 @@ feature/*  →  dev  →  QA  →  main
 
 Todo cambio entra por Pull Request y enlaza su ticket de Jira (por ejemplo, `TG-19`). Nadie hace commit directo a `dev`, `QA` ni `main`.
 
+## Cómo levantar el proyecto
+
+Todo corre en Docker: no hace falta instalar Node, Python ni PostgreSQL. Ejecuta los comandos en la raíz del repositorio.
+
+### Qué necesitas
+
+- Git.
+- Docker con Docker Compose, abierto y funcionando.
+
+### Primera vez
+
+1. Clona la rama `dev`:
+
+   ```bash
+   git clone -b dev https://github.com/DanielValenc/centinela_grupo5.git
+   cd centinela_grupo5
+   ```
+
+2. Copia `.env.example` como `.env`:
+
+   ```bash
+   cp .env.example .env
+   ```
+
+   En CMD de Windows usa `copy .env.example .env`.
+
+3. Levanta todo:
+
+   ```bash
+   docker compose --progress quiet up -d --build
+   ```
+
+   La primera vez tarda y casi no muestra texto. Es normal: está descargando y construyendo.
+
+El archivo `.env` no se sube al repo. Las claves de `.env.example` son solo para desarrollo: no las uses en un servidor real.
+
+### Cómo comprobar que funciona
+
+1. Mira el estado de los contenedores:
+
+   ```bash
+   docker compose ps
+   ```
+
+   PostgreSQL, Redis, RabbitMQ, Qdrant y Mosquitto deben decir `healthy`. Los demás deben decir `Up`.
+
+2. Abre http://localhost:3002/health en el navegador. Debe responder:
+
+   ```json
+   {"status":"ok","service":"monitoring"}
+   ```
+
+3. Mira los avisos del simulador:
+
+   ```bash
+   docker compose logs simulator
+   ```
+
+   Debe aparecer `Conectado al broker MQTT`. Antes puede salir un aviso de lecturas en espera: es normal.
+
+### Servicios y puertos
+
+Los servicios con ruta `/health` se comprueban en `http://localhost:PUERTO/health`.
+
+| Servicio en Docker | Qué es                          | Puerto                      | `/health` |
+| ------------------ | ------------------------------- | --------------------------- | --------- |
+| `gateway`          | API Gateway                     | 3000                        | Sí        |
+| `users`            | Usuarios                        | 3001                        | Sí        |
+| `monitoring`       | Monitoreo                       | 3002                        | Sí        |
+| `alerts`           | Alertas                         | 3003                        | Sí        |
+| `inspection`       | Inspección                      | 3004                        | Sí        |
+| `evidence`         | Evidencia                       | 3005                        | Sí        |
+| `external-data`    | Datos externos                  | 3006                        | Sí        |
+| `ai`               | IA                              | 8000                        | Sí        |
+| `simulator`        | Simulador de sensores           | Ninguno                     | No        |
+| `postgres`         | Base de datos PostgreSQL        | 5432                        | No        |
+| `redis`            | Redis                           | 6379                        | No        |
+| `rabbitmq`         | Mensajería y su panel web       | 5672 y 15672 (panel)        | No        |
+| `qdrant`           | Base de datos vectorial         | 6333                        | No        |
+| `mosquitto`        | Broker MQTT                     | 1883                        | No        |
+
+### Si ya tenías el proyecto de antes
+
+1. Compara tu `.env` con `.env.example` y agrega las variables que falten. Si no tienes `.env`, créalo como en la primera vez. Para revisar que no falte ninguna:
+
+   ```bash
+   docker compose config --quiet
+   ```
+
+   Si no muestra nada, está completo. Si falta alguna, dice el nombre de una; repite hasta que no muestre nada.
+
+2. Si ya tenías datos de PostgreSQL, crea los usuarios de los servicios. Solo hace falta una vez y no borra lecturas:
+
+   ```bash
+   docker compose up -d --wait postgres
+   docker compose exec postgres bash /docker-entrypoint-initdb.d/02-service-users.sh
+   ```
+
+   Al final debe decir `Usuarios listos`.
+
+3. Levanta todo:
+
+   ```bash
+   docker compose --progress quiet up -d --build
+   ```
+
+### Si cambias una clave
+
+Primero cambia la clave en tu `.env`. Lo que sigue depende de cuál sea. No uses `docker compose restart`: no lee los cambios del `.env`.
+
+**MQTT** (`MONITORING_MQTT_PASSWORD` y `SIMULATOR_MQTT_PASSWORD`). Mosquitto crea sus usuarios cada vez que arranca. Basta con:
+
+```bash
+docker compose up -d
+```
+
+**Servicios en PostgreSQL** (las que terminan en `_DB_PASSWORD`). La clave vive en la base, así que también hay que cambiarla ahí:
+
+```bash
+docker compose up -d --wait postgres
+docker compose exec postgres bash /docker-entrypoint-initdb.d/02-service-users.sh
+docker compose up -d
+```
+
+**Administrador de PostgreSQL** (`POSTGRES_PASSWORD`). El `.env` solo se usa al crear la base. Si ya existe, cambia la clave dentro de ella:
+
+```bash
+docker compose exec postgres psql -U centinela -d centinela
+```
+
+Escribe `\password`, pon dos veces la misma clave que dejaste en el `.env` y sal con `\q`. Luego ejecuta `docker compose up -d`. Los servicios no usan esta clave. No cambies `POSTGRES_USER` si la base ya existe: ese usuario nuevo no estaría creado.
+
+**RabbitMQ** (`RABBITMQ_PASSWORD`). RabbitMQ solo lee la clave cuando empieza sin datos. Este comando lo crea vacío, con la clave nueva:
+
+```bash
+docker compose up -d --renew-anon-volumes
+```
+
+Se pierden los mensajes que RabbitMQ tenga pendientes. PostgreSQL y Qdrant conservan sus datos. Usa solo letras, números, guion y guion bajo, porque la clave va dentro de una URL.
+
+### Cómo detenerlo
+
+```bash
+docker compose down
+```
+
+Esto borra los contenedores, pero conserva los datos de PostgreSQL y Qdrant.
+
+> **Cuidado:** `docker compose down -v` también borra los datos, incluidas todas las lecturas. No se pueden recuperar.
+
+### Problemas comunes
+
+**Falta una variable en `.env`**
+
+- Qué se ve: `required variable ... is missing a value: cópiala de .env.example a tu .env`.
+- Causa: `.env` no existe, o la variable no está o está vacía.
+- Qué hacer: copia esa línea de `.env.example` a tu `.env` y vuelve a levantar.
+
+**Un puerto está ocupado**
+
+- Qué se ve: un error con `port is already allocated` o `address already in use`.
+- Causa: otro programa o contenedor ya usa ese puerto. Pasa mucho con el 5432, si tienes PostgreSQL instalado.
+- Qué hacer: cierra ese programa. Con `docker ps` ves si es otro contenedor. Si no puedes cerrarlo, cambia en `docker-compose.yml` solo el número de la izquierda, por ejemplo `"5433:5432"`, y no subas ese cambio.
+
+**Mosquitto no arranca después de `docker compose restart`**
+
+- Causa: `restart` reinicia el contenedor viejo, sin aplicar los cambios de `docker-compose.yml` ni del `.env`. Si ese contenedor es de antes de que Mosquitto pidiera clave, no tiene los archivos de usuarios que ahora necesita.
+- Qué hacer: ejecuta `docker compose up -d`, que lo vuelve a crear. Si sigue sin arrancar, `docker compose logs mosquitto` dice el motivo.
+
 ## Estructura del repositorio
 
 ```
