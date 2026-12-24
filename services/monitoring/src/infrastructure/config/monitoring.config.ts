@@ -1,6 +1,3 @@
-import { MEASUREMENT_TYPES } from '../../domain/value-objects/measurement-type';
-import { TrafficLightThresholds } from '../../domain/value-objects/traffic-light-thresholds';
-
 type Env = NodeJS.ProcessEnv;
 
 export const MONITORING_CONFIG = Symbol('MonitoringConfig');
@@ -23,7 +20,6 @@ export interface MqttConfig {
 export interface MonitoringConfig {
   postgres: PostgresConfig;
   mqtt: MqttConfig;
-  thresholds: TrafficLightThresholds;
 }
 
 export function loadMonitoringConfig(env: Env = process.env): MonitoringConfig {
@@ -37,7 +33,6 @@ export function loadMonitoringConfig(env: Env = process.env): MonitoringConfig {
       schema: requireString(env, 'POSTGRES_SCHEMA'),
     },
     mqtt: loadMqttConfig(env),
-    thresholds: loadThresholds(env),
   };
 }
 
@@ -48,15 +43,6 @@ export function loadMqttConfig(env: Env = process.env): MqttConfig {
     username: requireString(env, 'MQTT_USERNAME'),
     password: requireString(env, 'MQTT_PASSWORD'),
   };
-}
-
-/** Reads THRESHOLD_<TYPE>_YELLOW and THRESHOLD_<TYPE>_RED for every measurement type. */
-export function loadThresholds(env: Env = process.env): TrafficLightThresholds {
-  const entries = MEASUREMENT_TYPES.map((type) => {
-    const prefix = `THRESHOLD_${type.toUpperCase()}`;
-    return [type, { yellow: requireNumber(env, `${prefix}_YELLOW`), red: requireNumber(env, `${prefix}_RED`) }];
-  });
-  return Object.fromEntries(entries) as TrafficLightThresholds;
 }
 
 function requireString(env: Env, name: string): string {

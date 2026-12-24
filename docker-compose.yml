@@ -147,12 +147,6 @@ services:
       MQTT_USERNAME: "${MONITORING_MQTT_USERNAME:?cópiala de .env.example a tu .env}"
       MQTT_PASSWORD: "${MONITORING_MQTT_PASSWORD:?cópiala de .env.example a tu .env}"
       RABBITMQ_URL: "amqp://${RABBITMQ_USER:?cópiala de .env.example a tu .env}:${RABBITMQ_PASSWORD:?cópiala de .env.example a tu .env}@rabbitmq:5672"
-      THRESHOLD_INCLINATION_YELLOW: "0.3"
-      THRESHOLD_INCLINATION_RED: "0.6"
-      THRESHOLD_VIBRATION_YELLOW: "5"
-      THRESHOLD_VIBRATION_RED: "15"
-      THRESHOLD_CRACK_YELLOW: "1"
-      THRESHOLD_CRACK_RED: "5"
     ports:
       - "3002:3002"
     depends_on:

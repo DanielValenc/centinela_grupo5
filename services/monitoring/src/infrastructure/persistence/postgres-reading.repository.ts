@@ -58,17 +58,6 @@ export class PostgresReadingRepository implements ReadingRepositoryPort, OnModul
     );
   }
 
-  async findLatestPerSensor(pointId: string): Promise<Reading[]> {
-    const { rows } = await this.pool.query<ReadingRow>(
-      `SELECT DISTINCT ON (sensor_id) ${COLUMNS}
-         FROM readings
-        WHERE point_id = $1
-        ORDER BY sensor_id, recorded_at DESC, id DESC`,
-      [pointId],
-    );
-    return rows.map(toReading);
-  }
-
   async findRecent(pointId: string, limit: number): Promise<Reading[]> {
     const { rows } = await this.pool.query<ReadingRow>(
       `SELECT ${COLUMNS}
