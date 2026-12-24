@@ -258,6 +258,8 @@ services:
     environment:
       MQTT_HOST: "mosquitto"
       MQTT_PORT: "1883"
+      MQTT_USERNAME: "${SIMULATOR_MQTT_USERNAME:?cópiala de .env.example a tu .env}"
+      MQTT_PASSWORD: "${SIMULATOR_MQTT_PASSWORD:?cópiala de .env.example a tu .env}"
     depends_on:
       mosquitto:
         condition: service_healthy
