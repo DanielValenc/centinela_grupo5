@@ -305,6 +305,7 @@ centinela_grupo5/
 │   ├── inspection/       # Inspección (NestJS)
 │   ├── evidence/         # Evidencia (NestJS)
 │   └── external-data/    # Datos externos
+├── contracts/            # Formato y ejemplos de los mensajes compartidos
 ├── simulator/            # Simulador de sensores por MQTT (Python)
 ├── infra/                # Configuración de Mosquitto y PostgreSQL
 ├── mobile/               # App (React Native + Expo), en desarrollo
