@@ -1,8 +1,8 @@
-"""Valores de lectura según la banda del semáforo (verde, amarillo o rojo).
+"""Valores de lectura según la banda pedida (verde, amarilla o roja).
 
-Monitoreo evalúa cada lectura por su magnitud contra los umbrales THRESHOLD_<TIPO>_YELLOW
-y THRESHOLD_<TIPO>_RED. El simulador lee esas mismas variables, así que si el equipo
-cambia un umbral, las lecturas simuladas siguen cayendo en la banda pedida.
+Las bandas son solo del simulador: Monitoreo guarda las lecturas sin evaluarlas. Los umbrales
+se pueden cambiar con THRESHOLD_<TIPO>_YELLOW y THRESHOLD_<TIPO>_RED, y las lecturas simuladas
+siguen cayendo en la banda pedida.
 """
 import random
 from dataclasses import dataclass
@@ -19,11 +19,14 @@ class Threshold:
     red: float
 
 
-# Mismos valores que el docker-compose y services/monitoring/.env.example.
+# Límites medio y alto de contracts/readings/README.md.
 DEFAULT_THRESHOLDS = {
     "inclination": Threshold(yellow=0.3, red=0.6),
-    "vibration": Threshold(yellow=5, red=15),
     "crack": Threshold(yellow=1, red=5),
+    "soil_moisture": Threshold(yellow=80, red=90),
+    "rain": Threshold(yellow=20, red=28),
+    # En metros: el 50 % y el 70 % de una altura de desborde inventada de 2 m, solo para el simulador.
+    "water_level": Threshold(yellow=1.0, red=1.4),
 }
 
 
@@ -51,7 +54,7 @@ def _read_number(env: Mapping[str, str], name: str, default: float) -> float:
 
 
 def classify(type_: str, value: float, thresholds: Mapping[str, Threshold]) -> str:
-    """Misma regla que TrafficLightRule de Monitoreo: manda la magnitud, el signo no importa."""
+    """Banda en la que cae un valor: manda la magnitud, el signo no importa."""
     threshold = thresholds[type_]
     magnitude = abs(value)
     if magnitude >= threshold.red:
@@ -71,6 +74,9 @@ def value_in_band(type_: str, band: str, thresholds: Mapping[str, Threshold], rn
         magnitude = min(max(magnitude, 0.0), threshold.yellow * 0.9)
     elif band == "yellow":
         magnitude = rng.uniform(threshold.yellow * 1.05, threshold.red * 0.95)
+    elif type_ == "soil_moisture":
+        # Es un porcentaje: no puede pasar de 100.
+        magnitude = rng.uniform(threshold.red, 100)
     else:
         magnitude = rng.uniform(threshold.red * 1.05, threshold.red * 1.5)
     # En inclinación el signo solo indica el sentido del giro.

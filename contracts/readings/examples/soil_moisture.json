@@ -1,0 +1,6 @@
+{
+  "sensorId": "soil_moisture-sensor-1",
+  "type": "soil_moisture",
+  "value": 45.5,
+  "timestamp": "2026-12-23T15:00:00.000Z"
+}

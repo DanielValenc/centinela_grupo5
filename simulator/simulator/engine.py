@@ -62,8 +62,7 @@ def validate_options(options: SimulationOptions) -> None:
 class SensorSimulator:
     """Publica una lectura por sensor en cada ronda.
 
-    Todos los sensores de un mismo punto comparten la banda de la ronda, de modo que el
-    semáforo del punto (el peor estado entre sus sensores) coincide con la banda pedida.
+    Todos los sensores de un mismo punto comparten la banda de la ronda.
     """
 
     def __init__(

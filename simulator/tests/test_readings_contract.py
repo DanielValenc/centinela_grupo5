@@ -5,14 +5,14 @@ from pathlib import Path
 
 import pytest
 
-from simulator.readings import Reading, to_payload
+from simulator.readings import MEASUREMENT_TYPES, Reading, to_payload
 
 EXAMPLES_DIR = Path(__file__).resolve().parents[2] / "contracts" / "readings" / "examples"
 EXAMPLE_FILES = sorted(EXAMPLES_DIR.glob("*.json"))
 
 
-def test_existen_los_ejemplos_de_inclinacion_y_fisura():
-    assert {"inclination.json", "crack.json"} <= {path.name for path in EXAMPLE_FILES}
+def test_hay_exactamente_un_ejemplo_por_tipo():
+    assert [path.name for path in EXAMPLE_FILES] == sorted(f"{type_}.json" for type_ in MEASUREMENT_TYPES)
 
 
 @pytest.mark.parametrize("path", EXAMPLE_FILES, ids=lambda path: path.name)

@@ -29,10 +29,9 @@ Un JSON con estos cuatro campos:
 | `rain` | Lluvia | Milímetros acumulados en una hora | 20 | 28 |
 | `water_level` | Nivel de agua | Metros | 50 % | 70 % |
 
-- Hoy solo hay ejemplos de `inclination` y `crack`. Los otros tres todavía no se envían ni se aceptan.
 - Los límites son de ejemplo, por validar con un experto. Por ahora son solo documentación; los usará el servicio de Alertas.
 - En `inclination` el signo indica el sentido, y el límite se compara sin signo.
-- Los límites de `water_level` son un porcentaje de la altura de desborde, aunque el sensor envía metros.
+- Los límites de `water_level` son un porcentaje de la altura de desborde, pero el sensor envía metros y Monitoreo los guarda en metros. La conversión a porcentaje todavía no existe.
 
 ## Ejemplos y pruebas
 
