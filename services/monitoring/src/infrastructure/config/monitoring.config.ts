@@ -16,6 +16,8 @@ export interface PostgresConfig {
 
 export interface MqttConfig {
   url: string;
+  username: string;
+  password: string;
 }
 
 export interface MonitoringConfig {
@@ -40,7 +42,12 @@ export function loadMonitoringConfig(env: Env = process.env): MonitoringConfig {
 }
 
 export function loadMqttConfig(env: Env = process.env): MqttConfig {
-  return { url: `mqtt://${requireString(env, 'MQTT_HOST')}:${requireNumber(env, 'MQTT_PORT')}` };
+  return {
+    // Credentials stay out of the URL so they cannot leak when it is logged.
+    url: `mqtt://${requireString(env, 'MQTT_HOST')}:${requireNumber(env, 'MQTT_PORT')}`,
+    username: requireString(env, 'MQTT_USERNAME'),
+    password: requireString(env, 'MQTT_PASSWORD'),
+  };
 }
 
 /** Reads THRESHOLD_<TYPE>_YELLOW and THRESHOLD_<TYPE>_RED for every measurement type. */
