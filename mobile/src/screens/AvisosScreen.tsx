@@ -22,7 +22,7 @@ export function AvisosScreen({ avisos, ahora, onBack, onSeleccionarAviso, onIrA 
       <ScrollView contentContainerStyle={styles.contenido}>
         <ListaAvisos avisos={avisos} ahora={ahora ?? new Date()} onSeleccionar={onSeleccionarAviso} />
       </ScrollView>
-      <NavVecino onIr={onIrA} />
+      <NavVecino activo="avisos" onIr={onIrA} />
     </View>
   );
 }
