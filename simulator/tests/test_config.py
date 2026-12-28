@@ -41,3 +41,16 @@ def test_usuario_y_clave_son_obligatorios(monkeypatch, name, value):
 
 def test_la_clave_no_aparece_al_imprimir_la_configuracion():
     assert "s3cret-value" not in repr(load_config(ENV))
+
+
+def test_el_escenario_por_defecto_es_normal():
+    assert load_config(ENV).scenario == "normal"
+    assert load_config({**ENV, "SIM_SCENARIO": "flood"}).scenario == "flood"
+
+
+def test_un_escenario_desconocido_no_arranca(monkeypatch):
+    for name, value in {**ENV, "SIM_SCENARIO": "otro"}.items():
+        monkeypatch.setenv(name, value)
+
+    with pytest.raises(SystemExit, match="Escenario inválido: 'otro'. Use normal, flood"):
+        main()

@@ -7,7 +7,7 @@ from app.domain.value_objects.anomaly_score import AnomalyScore
 class AnomalyEvaluation:
     """Resultado de evaluar una lectura: si es anómala y con qué puntaje.
 
-    Solo informa. No cambia el semáforo ni envía avisos: eso lo decide Alertas.
+    Solo informa. No cambia el nivel de riesgo ni envía avisos: eso lo decide Alertas.
     """
 
     is_anomaly: bool
