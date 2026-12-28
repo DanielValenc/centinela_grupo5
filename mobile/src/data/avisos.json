@@ -2,7 +2,8 @@
   {
     "id": "aviso-001",
     "titulo": "Tu casa sigue tranquila",
-    "fecha": "2026-12-14T08:00:00-05:00",
+    "diasAtras": 0,
+    "hora": "08:00",
     "tono": "estable",
     "icono": "inicio",
     "destino": "mi-casa"
@@ -11,7 +12,8 @@
     "id": "aviso-002",
     "titulo": "Llovió fuerte en tu sector",
     "detalle": "revisamos tu casa: todo bien",
-    "fecha": "2026-12-13T18:30:00-05:00",
+    "diasAtras": 1,
+    "hora": "18:30",
     "tono": "info",
     "icono": "lluvia",
     "destino": "mi-casa"
@@ -20,27 +22,30 @@
     "id": "aviso-003",
     "titulo": "Notamos un cambio pequeño",
     "detalle": "lo seguimos de cerca",
-    "fecha": "2026-12-10T09:10:00-05:00",
+    "diasAtras": 4,
+    "hora": "09:10",
     "tono": "observacion",
     "icono": "alerta",
     "destino": "mi-casa"
   },
   {
     "id": "aviso-004",
-    "titulo": "El inspector visitó tu casa",
+    "titulo": "El técnico visitó tu casa",
     "detalle": "se guardó como prueba",
-    "fecha": "2026-12-01T10:20:00-05:00",
+    "diasAtras": 13,
+    "hora": "10:20",
     "tono": "neutro",
     "icono": "camara",
     "destino": "pruebas"
   },
   {
     "id": "aviso-005",
-    "titulo": "Tu vivienda fue validada",
+    "titulo": "Tu casa fue activada",
     "detalle": "ya la estamos vigilando",
-    "fecha": "2026-11-25T09:00:00-05:00",
+    "diasAtras": 19,
+    "hora": "09:00",
     "tono": "neutro",
     "icono": "evidencia",
-    "destino": "mi-vivienda"
+    "destino": "casa-activada"
   }
 ]
