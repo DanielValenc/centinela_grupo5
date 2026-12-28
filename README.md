@@ -60,13 +60,13 @@ El administrador de conjunto queda para la segunda etapa.
 | App                     | React Native, Expo y TypeScript (escritorio, Android e iOS; primero escritorio)  |
 | Diseño del front        | Atomic Design e interfaz adaptativa (vista normal y simplificada)                |
 | Arquitectura            | Microservicios, DDD y arquitectura hexagonal                                     |
-| API Gateway y servicios | NestJS con TypeScript                                                            |
+| API Gateway y servicios | NestJS con TypeScript, salvo IA y Datos externos                                 |
 | Inteligencia artificial | Python con FastAPI (Isolation Forest y embeddings)                               |
 | Mensajería              | RabbitMQ                                                                         |
 | IoT                     | MQTT con Mosquitto; central de la casa: ESP32 con batería de respaldo            |
 | Simulador               | Python                                                                           |
 | Datos                   | PostgreSQL (Docker en local y Supabase en despliegue), Qdrant y Redis            |
-| Datos externos          | INAMHI, Open-Meteo y scraping del Instituto Geofísico                            |
+| Datos externos          | Python con FastAPI: INAMHI, Open-Meteo y scraping del Instituto Geofísico        |
 | Blockchain              | Solidity en Polygon Amoy                                                         |
 | Analítica               | PostHog                                                                          |
 | Calidad y despliegue    | GitHub Actions, SonarQube, Docker y Azure Container Apps (Heroku de respaldo)    |
@@ -304,7 +304,7 @@ centinela_grupo5/
 │   ├── alerts/           # Alertas (NestJS)
 │   ├── inspection/       # Inspección (NestJS)
 │   ├── evidence/         # Evidencia (NestJS)
-│   └── external-data/    # Datos externos
+│   └── external-data/    # Datos externos (Python + FastAPI)
 ├── contracts/            # Formato y ejemplos de los mensajes compartidos
 ├── simulator/            # Simulador de sensores por MQTT (Python)
 ├── infra/                # Configuración de Mosquitto y PostgreSQL
