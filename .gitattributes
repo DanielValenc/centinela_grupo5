@@ -1,0 +1,2 @@
+# Los .sh se ejecutan dentro de contenedores Linux: siempre con final de línea LF, también en Windows.
+*.sh text eol=lf

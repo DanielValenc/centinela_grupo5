@@ -1,4 +1,4 @@
-import { Camera, ChevronLeft, CloudRain, House, LucideIcon, Map, ShieldCheck, TriangleAlert, User } from 'lucide-react-native';
+import { Bell, Camera, Check, ChevronLeft, CloudRain, House, LucideIcon, Map, ShieldCheck, TriangleAlert, User } from 'lucide-react-native';
 
 /** Íconos estilo Lucide de la línea gráfica (cuadrícula de 24 px, trazo de 2 px). */
 const ICONOS = {
@@ -7,6 +7,8 @@ const ICONOS = {
   mapa: Map,
   evidencia: ShieldCheck,
   perfil: User,
+  avisos: Bell,
+  correcto: Check,
   lluvia: CloudRain,
   camara: Camera,
   alerta: TriangleAlert,

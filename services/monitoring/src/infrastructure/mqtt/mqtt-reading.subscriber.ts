@@ -12,7 +12,9 @@ export class MqttReadingSubscriber {
 
   subscribe(topicFilter: string, handler: MqttMessageHandler): void {
     // connect() keeps retrying, so the service starts even if the broker is not up yet.
-    const client = connect(this.config.url, { resubscribe: false });
+    // reconnectOnConnackError: by default a rejected login would stop the retries for good.
+    const { url, username, password } = this.config;
+    const client = connect(url, { username, password, resubscribe: false, reconnectOnConnackError: true });
 
     client.on('connect', () => {
       client.subscribe(topicFilter, { qos: 1 }, (error) => {
