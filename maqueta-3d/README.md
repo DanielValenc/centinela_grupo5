@@ -38,7 +38,8 @@ Vista 3D de la casa de prueba, conectada a las lecturas del simulador.
 
 ## Envío automático
 
-Viene activado (**📡 Envío automático**). Al mover un sensor o simular la tormenta, la maqueta publica sus cinco valores en MQTT
+Viene activado (**📡 Envío automático**). Al mover un sensor o simular la tormenta, la maqueta publica en MQTT los sensores de la casa elegida
+(quebrada: agua, lluvia y fisura; ladera: lluvia, humedad, inclinación y fisura)
 (`centinela/points/demo-point-1/readings`), igual que el simulador, y Monitoreo los guarda.
 
 - Solo envía en "Probar a mano" o "Simular tormenta".
