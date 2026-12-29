@@ -1,4 +1,5 @@
 import { TonoAviso } from '../types/aviso';
+import { EstadoPunto } from '../types/punto';
 import { NivelRiesgo } from '../types/vivienda';
 
 /** Colores de la pantalla 23v del Figma. */
@@ -15,6 +16,7 @@ export const colores = {
   pista: '#E6EAEE',
   mapaFondo: '#EEF1F4',
   textoMapa: '#2F6B4A',
+  base: '#9A5B00',
 } as const;
 
 /** Barra de riesgo del Figma: color, fondo de la etiqueta y cuánto avanza. */
@@ -31,4 +33,11 @@ export const tonos: Record<TonoAviso, { fondo: string; icono: string }> = {
   critico: { fondo: '#FDECEC', icono: '#C62828' },
   info: { fondo: '#E4ECF4', icono: '#2F5F8F' },
   neutro: { fondo: '#EEF2F6', icono: '#52606D' },
+};
+
+/** Etiqueta de estado del punto (pantalla 22 del Figma): fondo, texto y nombre. */
+export const estadosPunto: Record<EstadoPunto, { etiqueta: string; color: string; fondo: string }> = {
+  estable: { etiqueta: 'Estable', color: '#2E7D32', fondo: '#E3F1E4' },
+  observacion: { etiqueta: 'En observación', color: '#9A5B00', fondo: '#FBF0DC' },
+  critico: { etiqueta: 'Crítico', color: '#C62828', fondo: '#FDECEC' },
 };
