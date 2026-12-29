@@ -1007,13 +1007,13 @@ leer();
 setInterval(leer, 2000);
 
 // ---------- Enviar al sistema ----------
-let enviando = false;
+let enviando = true; // lo que se mueve a mano llega solo al sistema
 const envio = document.getElementById('envio');
 async function enviar() {
   if (!enviando) return;
   // En vivo no se envía: se devolvería al sistema lo que acaba de llegar de él.
   if (enVivo) {
-    envio.textContent = 'Elige "Probar a mano" o "Simular tormenta" para enviar.';
+    envio.textContent = 'Lo que muevas en "Probar a mano" o la tormenta se envía solo.';
     return;
   }
   const { water_level, ...resto } = valores;
@@ -1029,9 +1029,18 @@ async function enviar() {
   }
 }
 setInterval(enviar, 2000);
+// Al mover un sensor se envía enseguida, sin esperar los 2 segundos.
+let pronto = null;
+for (const { control } of Object.values(filas)) {
+  control.addEventListener('input', () => {
+    clearTimeout(pronto);
+    pronto = setTimeout(enviar, 300);
+  });
+}
 document.getElementById('enviar').addEventListener('click', (e) => {
   enviando = !enviando;
   e.target.setAttribute('aria-pressed', enviando);
+  e.target.textContent = enviando ? '📡 Envío automático' : '📡 Envío apagado';
   envio.textContent = enviando ? 'Conectando…' : '';
   enviar();
 });
