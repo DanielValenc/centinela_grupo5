@@ -45,6 +45,11 @@ Con **📡 Enviar al sistema** activado, la maqueta publica sus cinco valores ca
 - Usa el usuario del simulador, leído del `.env` de la carpeta principal.
 - Apaga antes el simulador para no mezclar datos: `docker compose stop simulator` (en la carpeta principal).
 
+## Texturas
+
+Las fotos de `public/texturas` son de [Poly Haven](https://polyhaven.com), con licencia CC0 (uso libre):
+aerial_grass_rock, brown_mud_leaves_01, painted_plaster_wall, wood_floor_deck, roof_09 y red_brick.
+
 ## Tormenta y alarma
 
 - **Simular tormenta:** un minuto de demostración: llueve, se moja el suelo, sube la quebrada, suena la alarma, el agua entra a la casa y aparecen la inclinación y la grieta. No son lecturas reales.
