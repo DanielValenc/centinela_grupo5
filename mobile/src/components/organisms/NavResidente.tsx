@@ -18,8 +18,8 @@ interface Props {
   onIr?: (destino: DestinoNav) => void;
 }
 
-/** Org/Nav vecino del Figma: cuatro destinos con ícono y texto. */
-export function NavVecino({ activo, onIr }: Props) {
+/** Navegación inferior del residente: cuatro destinos con ícono y texto. */
+export function NavResidente({ activo, onIr }: Props) {
   // El Figma deja 22 px bajo los íconos; en dispositivos con barra inferior se usa el margen real.
   const abajo = Math.max(useSafeAreaInsets().bottom, 22);
   return (

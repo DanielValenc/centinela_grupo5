@@ -1,7 +1,7 @@
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { BarraAtras } from '../components/organisms/BarraAtras';
 import { ListaAvisos } from '../components/organisms/ListaAvisos';
-import { DestinoNav, NavVecino } from '../components/organisms/NavVecino';
+import { DestinoNav, NavResidente } from '../components/organisms/NavResidente';
 import { colores } from '../theme';
 import { Aviso } from '../types/aviso';
 
@@ -14,7 +14,7 @@ interface Props {
   onIrA?: (destino: DestinoNav) => void;
 }
 
-/** 23v · Vecino · Avisos. Tres bloques: barra, lista y navegación. */
+/** Pantalla 23v: avisos del residente. Tres bloques: barra, lista y navegación. */
 export function AvisosScreen({ avisos, ahora, onBack, onSeleccionarAviso, onIrA }: Props) {
   return (
     <View style={styles.pantalla}>
@@ -22,7 +22,7 @@ export function AvisosScreen({ avisos, ahora, onBack, onSeleccionarAviso, onIrA 
       <ScrollView contentContainerStyle={styles.contenido}>
         <ListaAvisos avisos={avisos} ahora={ahora ?? new Date()} onSeleccionar={onSeleccionarAviso} />
       </ScrollView>
-      <NavVecino activo="avisos" onIr={onIrA} />
+      <NavResidente activo="avisos" onIr={onIrA} />
     </View>
   );
 }
