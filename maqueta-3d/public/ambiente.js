@@ -1,5 +1,6 @@
 // Paisaje y efectos que rodean la casa: solo decoración, no dependen de las lecturas.
 import * as THREE from 'three';
+import { LOTES } from './barrio.js';
 
 function degradado(colores) {
   const c = document.createElement('canvas');
@@ -79,6 +80,7 @@ export function crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, de
     const x = Math.cos(angulo) * radio;
     const z = Math.sin(angulo) * radio;
     if ((x > 2 && x < 7) || (x < -3 && x > -9)) continue; // ni en la quebrada ni en la ladera
+    if (LOTES.some(([cx, cz]) => Math.hypot(x - cx, z - cz) < 3)) continue; // ni sobre las casas
     arbol(x, z, 0.8 + azar() * 0.8);
   }
 
