@@ -17,9 +17,14 @@ export interface MqttConfig {
   password: string;
 }
 
+export interface RabbitMqConfig {
+  url: string;
+}
+
 export interface MonitoringConfig {
   postgres: PostgresConfig;
   mqtt: MqttConfig;
+  rabbitmq: RabbitMqConfig;
 }
 
 export function loadMonitoringConfig(env: Env = process.env): MonitoringConfig {
@@ -33,6 +38,7 @@ export function loadMonitoringConfig(env: Env = process.env): MonitoringConfig {
       schema: requireString(env, 'POSTGRES_SCHEMA'),
     },
     mqtt: loadMqttConfig(env),
+    rabbitmq: { url: requireString(env, 'RABBITMQ_URL') },
   };
 }
 
