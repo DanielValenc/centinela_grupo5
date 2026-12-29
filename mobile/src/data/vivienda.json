@@ -2,5 +2,5 @@
   "id": "vivienda-001",
   "nombre": "Mi casa",
   "metrosALaQuebrada": 40,
-  "riesgo": "bajo"
+  "riskLevel": "low"
 }

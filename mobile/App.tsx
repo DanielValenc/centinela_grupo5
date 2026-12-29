@@ -9,10 +9,15 @@ import { DestinoNav } from './src/components/organisms/NavResidente';
 import { AvisosScreen } from './src/screens/AvisosScreen';
 import { MapaScreen } from './src/screens/MapaScreen';
 import { colores } from './src/theme';
-import { Vivienda } from './src/types/vivienda';
+import { Vivienda, ViviendaRecibida } from './src/types/vivienda';
+import { traducirNivelRiesgo } from './src/utils/nivelRiesgo';
 
 // Avisos de ejemplo con fechas relativas a hoy. Con el servicio de Alertas se reemplaza esta línea.
 const AVISOS = avisosDePrueba();
+
+// Vivienda de ejemplo. El nivel llega en inglés, como lo enviará Alertas.
+const { riskLevel, ...datos }: ViviendaRecibida = viviendaDePrueba;
+const VIVIENDA: Vivienda = { ...datos, riesgo: traducirNivelRiesgo(riskLevel) };
 
 export default function App() {
   const [fuentesListas, errorDeFuentes] = useFonts({
@@ -38,7 +43,7 @@ export default function App() {
         <View style={styles.marco}>
           {pantalla === 'mapa' ? (
             <MapaScreen
-              vivienda={viviendaDePrueba as Vivienda}
+              vivienda={VIVIENDA}
               onSeleccionarVivienda={(vivienda) => console.log('Vivienda:', vivienda.id)}
               onIrA={irA}
             />
