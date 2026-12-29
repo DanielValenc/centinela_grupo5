@@ -3,9 +3,9 @@ from app.domain.value_objects.stale import mark_stale
 
 
 class FetchRainfallAndEarthquakes:
-    def __init__(self, rain_source, quake_source, rainfall, earthquakes, publisher):
+    def __init__(self, rain_source, quake_source, rainfall, earthquakes, pending):
         self._feeds = ((rain_source, rainfall), (quake_source, earthquakes))
-        self._publisher = publisher
+        self._pending = pending
 
     def execute(self) -> None:
         # Si una fuente falla, la otra se procesa igual.
@@ -27,11 +27,22 @@ class FetchRainfallAndEarthquakes:
             previous = repository.latest()
             if previous is None:
                 raise
-            self._publisher.publish(to_event(mark_stale(previous)))
+            self._pending.add([to_event(mark_stale(previous))])
             return
-        previous = repository.latest()
-        repository.save(items)
-        # IA recibe todo lo ocurrido desde la consulta anterior. Sin novedades, la última observación.
-        fresh = [x for x in items if previous and x.timestamp > previous.timestamp]
-        for item in sorted(fresh, key=lambda x: x.timestamp) or [max(items, key=lambda x: x.timestamp)]:
-            self._publisher.publish(to_event(item))
+        # IA recibe lo nuevo y lo corregido. La primera vez, y sin novedades, la última observación:
+        # si ya salió, el repositorio de pendientes la descarta por su eventId.
+        news = repository.unseen(items) if repository.latest() else []
+        announce = sorted(news, key=lambda x: x.timestamp) or [max(items, key=lambda x: x.timestamp)]
+        repository.save(items, [to_event(item) for item in announce])
+
+
+class PublishPendingEvents:
+    def __init__(self, pending, publisher):
+        self._pending = pending
+        self._publisher = publisher
+
+    def execute(self) -> None:
+        # Si un envío falla se corta aquí: ese evento y los siguientes esperan, en orden.
+        for event in self._pending.pending():
+            self._publisher.publish(event)
+            self._pending.mark_sent(event["eventId"])
