@@ -41,3 +41,17 @@ describe('loadMqttConfig', () => {
     });
   });
 });
+
+describe('loadMonitoringConfig', () => {
+  const env = { ...MQTT_ENV, ...POSTGRES_ENV };
+
+  it('reads the RabbitMQ url', () => {
+    const url = 'amqp://user:password@rabbitmq:5672';
+
+    expect(loadMonitoringConfig({ ...env, RABBITMQ_URL: url }).rabbitmq).toEqual({ url });
+  });
+
+  it('fails without the RabbitMQ url', () => {
+    expect(() => loadMonitoringConfig(env)).toThrow('Missing environment variable RABBITMQ_URL');
+  });
+});
