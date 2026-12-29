@@ -1,4 +1,4 @@
-import { Bell, Camera, Check, ChevronLeft, CloudRain, House, LucideIcon, Map, ShieldCheck, TriangleAlert, User } from 'lucide-react-native';
+import { Bell, Camera, Check, ChevronLeft, CloudRain, Eye, House, LucideIcon, Map, ShieldCheck, TriangleAlert, User, Waves } from 'lucide-react-native';
 
 /** Íconos estilo Lucide de la línea gráfica (cuadrícula de 24 px, trazo de 2 px). */
 const ICONOS = {
@@ -12,6 +12,8 @@ const ICONOS = {
   lluvia: CloudRain,
   camara: Camera,
   alerta: TriangleAlert,
+  ver: Eye,
+  sismo: Waves,
 } satisfies Record<string, LucideIcon>;
 
 export type NombreIcono = keyof typeof ICONOS;

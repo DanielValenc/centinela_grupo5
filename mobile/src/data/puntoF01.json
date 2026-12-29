@@ -1,0 +1,17 @@
+{
+  "id": "F-01",
+  "nombre": "Estación · F-01",
+  "estado": "observacion",
+  "minutosDesdeLectura": 2,
+  "sensor": {
+    "nombre": "Fisura",
+    "unidad": "mm",
+    "base": 0.3,
+    "lecturas": [0.16, 0.17, 0.2, 0.25, 0.33, 0.45, 0.58, 0.7, 0.8, 0.9]
+  },
+  "contexto": { "lluviaMm": 12, "sismos": 0 },
+  "historial": [
+    { "estado": "observacion", "cuando": "01/12 · 09:10" },
+    { "estado": "estable", "cuando": "25/11 · Línea base" }
+  ]
+}

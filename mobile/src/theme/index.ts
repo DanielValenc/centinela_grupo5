@@ -1,4 +1,4 @@
-export { colores, riesgos, tonos } from './colors';
+export { colores, estadosPunto, riesgos, tonos } from './colors';
 export { fuentes, textos } from './typography';
 
 export const radios = {
