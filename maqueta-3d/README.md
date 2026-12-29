@@ -45,6 +45,11 @@ Con **📡 Enviar al sistema** activado, la maqueta publica sus cinco valores ca
 - Usa el usuario del simulador, leído del `.env` de la carpeta principal.
 - Apaga antes el simulador para no mezclar datos: `docker compose stop simulator` (en la carpeta principal).
 
+## Escena
+
+La casa principal es la que tiene los sensores. El barrio (`barrio.js`), los muebles (`interior.js`) y el
+paisaje (`ambiente.js`) son decoración; con "Ver interior" se ven los muebles y la familia.
+
 ## Texturas
 
 Las fotos de `public/texturas` son de [Poly Haven](https://polyhaven.com), con licencia CC0 (uso libre):
