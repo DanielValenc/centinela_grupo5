@@ -1016,9 +1016,10 @@ async function enviar() {
     envio.textContent = 'Lo que muevas en "Probar a mano" o la tormenta se envía solo.';
     return;
   }
-  const { water_level, ...resto } = valores;
   // El sistema recibe el agua en metros, como la envía el simulador.
-  const datos = { ...resto, water_level: (water_level / 100) * DESBORDE_METROS };
+  // Cada casa lleva solo los sensores que necesita según su riesgo.
+  const datos = Object.fromEntries(ESCENARIOS[escenario].sensores.map((tipo) =>
+    [tipo, tipo === 'water_level' ? (valores[tipo] / 100) * DESBORDE_METROS : valores[tipo]]));
   try {
     const respuesta = await fetch('/api/enviar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
     if (!respuesta.ok) throw new Error(respuesta.status);
