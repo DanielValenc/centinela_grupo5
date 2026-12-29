@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { crearAmbiente } from './ambiente.js';
 
 // medio y alto son límites de DEMOSTRACIÓN, no las reglas del sistema.
 const SENSORES = {
@@ -363,7 +364,7 @@ escena.add(lluvia);
 // Cielo: se oscurece con la lluvia.
 const CIELO_CLARO = new THREE.Color(0xcfe6f2);
 const CIELO_TORMENTA = new THREE.Color(0x4a5866);
-escena.fog = new THREE.Fog(0xcfe6f2, 30, 70);
+escena.fog = new THREE.Fog(0xcfe6f2, 34, 85);
 const relleno = escena.children.find((o) => o.isHemisphereLight);
 let rayo = 0;
 
@@ -893,6 +894,8 @@ const colorSeco = new THREE.Color(0xffffff);
 const colorMojado = new THREE.Color(0x7f8a86);
 const reloj = new THREE.Clock();
 
+const ambiente = crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, desborde, sirena, arbol });
+
 function cuadro() {
   const dt = Math.min(reloj.getDelta(), 0.05);
   const suave = 1 - Math.exp(-3 * dt);
@@ -942,6 +945,8 @@ function cuadro() {
   desborde.material.color.copy(agua.material.color);
   ondas.offset.y -= dt * (0.08 + turbio * 0.35);
   ondas.offset.x = Math.sin(reloj.elapsedTime * 0.8) * 0.03;
+
+  ambiente(dt, { tormenta, rayo, destello });
 
   controles.update();
   renderer.render(escena, camara);
