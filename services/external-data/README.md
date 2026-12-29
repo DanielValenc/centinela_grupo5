@@ -15,11 +15,12 @@ No evalúa el riesgo ni envía avisos: solo entrega los datos.
 
 ## Cómo funciona
 
-1. Al arrancar prepara sus tablas y la cola. Si la base de datos o RabbitMQ no responden,
-   reintenta a los 30 segundos.
+1. Al arrancar prepara sus tablas. Si la base de datos no responde, reintenta a los 30 segundos.
 2. Consulta las fuentes al arrancar y después cada hora.
-3. Guarda los datos en PostgreSQL (esquema `external_data`, tablas `rainfall` y `earthquake`).
-4. Publica el evento `ClimaYSismos` en RabbitMQ.
+3. Guarda en PostgreSQL (esquema `external_data`) los datos en `rainfall` y `earthquake` y, en la
+   misma transacción, sus eventos en `pending_event`.
+4. Publica en RabbitMQ los eventos pendientes y los marca como enviados cuando RabbitMQ confirma.
+   Si no está disponible, reintenta cada 30 segundos.
 
 Si una fuente falla, envía el **último dato guardado** con `isStale: true`. La otra fuente se
 procesa igual.
@@ -27,6 +28,10 @@ procesa igual.
 ## Evento `ClimaYSismos`
 
 Se publica en la cola `ClimaYSismos`.
+
+El `eventId` se genera a partir del contenido: el mismo dato repite identificador y no vuelve a
+salir; un sismo corregido por el IG-EPN tiene uno nuevo y se envía otra vez. Quien lo recibe puede
+descartar los repetidos por `eventId`.
 
 ```json
 {
@@ -78,7 +83,7 @@ No usan internet ni base de datos. Exigen al menos 70 % de cobertura.
 | --- | --- |
 | Dominio | `app/domain/` (`Rainfall`, `Earthquake`, evento `ClimaYSismos`, dato desactualizado) |
 | Puertos | `app/application/ports/` |
-| Caso de uso | `app/application/use_cases/fetch_rainfall_and_earthquakes.py` |
+| Casos de uso | `app/application/use_cases/fetch_rainfall_and_earthquakes.py` (consultar y enviar pendientes) |
 | Fuentes | `app/infrastructure/sources/` |
 | Base de datos | `app/infrastructure/persistence/` |
 | Mensajería | `app/infrastructure/messaging/` |
