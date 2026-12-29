@@ -1,13 +1,12 @@
 import random
 import threading
+import time
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Callable, Mapping, Optional, Sequence
+from typing import Callable, Optional, Sequence
 
 from simulator.readings import MEASUREMENT_TYPES, Reading, is_valid_id, readings_topic, to_payload
-from simulator.signals import BANDS, Threshold, value_in_band
-
-MODES = ("green", "yellow", "red", "mixed")
+from simulator.signals import scenario_value, validate_scenario
 
 
 @dataclass(frozen=True)
@@ -20,10 +19,7 @@ class SensorSpec:
 @dataclass(frozen=True)
 class SimulationOptions:
     sensors: Sequence[SensorSpec]
-    mode: str = "mixed"
-    # En modo mixed: probabilidad de que un punto esté en amarillo o en rojo en cada ronda.
-    yellow_rate: float = 0.10
-    red_rate: float = 0.05
+    scenario: str = "normal"
     interval_seconds: float = 2.0
 
 
@@ -49,12 +45,7 @@ def validate_options(options: SimulationOptions) -> None:
         if key in seen:
             raise ValueError(f"Sensor repetido: {key}")
         seen.add(key)
-    if options.mode not in MODES:
-        raise ValueError(f"Modo inválido: {options.mode!r}. Use {', '.join(MODES)}")
-    if not (0 <= options.yellow_rate <= 1 and 0 <= options.red_rate <= 1):
-        raise ValueError("Las tasas de amarillo y rojo deben estar entre 0 y 1")
-    if options.yellow_rate + options.red_rate > 1:
-        raise ValueError("La suma de las tasas de amarillo y rojo no puede superar 1")
+    validate_scenario(options.scenario)
     if not options.interval_seconds > 0:
         raise ValueError("El intervalo debe ser mayor que 0")
 
@@ -62,44 +53,35 @@ def validate_options(options: SimulationOptions) -> None:
 class SensorSimulator:
     """Publica una lectura por sensor en cada ronda.
 
-    Todos los sensores de un mismo punto comparten la banda de la ronda, de modo que el
-    semáforo del punto (el peor estado entre sus sensores) coincide con la banda pedida.
+    El escenario empieza en la primera ronda y avanza con el tiempo transcurrido.
     """
 
     def __init__(
         self,
         options: SimulationOptions,
-        thresholds: Mapping[str, Threshold],
         publish: Callable[[str, str], bool],
         rng: Optional[random.Random] = None,
         now: Callable[[], datetime] = lambda: datetime.now(timezone.utc),
+        clock: Callable[[], float] = time.monotonic,
         log: Callable[[str], None] = lambda message: None,
     ) -> None:
         validate_options(options)
         self._options = options
-        self._thresholds = thresholds
         self._publish = publish
         self._rng = rng or random.Random()
         self._now = now
+        self._clock = clock
+        self._started_at: Optional[float] = None
         self._log = log
-
-    def _next_band(self) -> str:
-        mode = self._options.mode
-        if mode != "mixed":
-            return mode
-        roll = self._rng.random()
-        if roll < self._options.red_rate:
-            return "red"
-        if roll < self._options.red_rate + self._options.yellow_rate:
-            return "yellow"
-        return "green"
 
     def tick(self) -> list[Reading]:
         """Una ronda. Devuelve las lecturas enviadas o en espera, no las perdidas."""
-        bands = {point_id: self._next_band() for point_id in dict.fromkeys(s.point_id for s in self._options.sensors)}
+        if self._started_at is None:
+            self._started_at = self._clock()
+        elapsed_seconds = self._clock() - self._started_at
         published = []
         for sensor in self._options.sensors:
-            value = value_in_band(sensor.type, bands[sensor.point_id], self._thresholds, self._rng)
+            value = scenario_value(self._options.scenario, sensor.type, elapsed_seconds, self._rng)
             reading = Reading(sensor.point_id, sensor.sensor_id, sensor.type, value, self._now())
             try:
                 if self._publish(readings_topic(reading.point_id), to_payload(reading)):

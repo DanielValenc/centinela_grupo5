@@ -1,4 +1,4 @@
-export const MEASUREMENT_TYPES = ['inclination', 'vibration', 'crack'] as const;
+export const MEASUREMENT_TYPES = ['inclination', 'crack', 'soil_moisture', 'rain', 'water_level'] as const;
 
 export type MeasurementType = (typeof MEASUREMENT_TYPES)[number];
 

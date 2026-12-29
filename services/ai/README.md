@@ -3,7 +3,7 @@
 Servicio en Python con FastAPI. Hoy hace una cosa: **detectar lecturas anómalas** (HU-08, tarea TG-20).
 La búsqueda de incidentes parecidos (HU-09) todavía no está implementada.
 
-La IA solo evalúa. No cambia el semáforo ni envía avisos: eso lo decide el servicio de Alertas.
+La IA solo evalúa. No cambia el nivel de riesgo ni envía avisos: eso lo decide el servicio de Alertas.
 
 ## Cómo funciona
 
@@ -67,4 +67,3 @@ python -m pytest
 
 - Leer `LecturaRegistrada` de RabbitMQ y publicar `RiesgoEvaluado` (con `isCritical`, `nearbyRainfall` y `nearbyEarthquake`).
 - Entrenar con lecturas reales cuando existan.
-- La vibración se quitó del contrato de Centinela. El simulador y Monitoreo todavía la envían; el servicio la rechaza con `422`.

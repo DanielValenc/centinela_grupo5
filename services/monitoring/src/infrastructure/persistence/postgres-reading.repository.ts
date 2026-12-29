@@ -1,6 +1,7 @@
 import { OnModuleDestroy, OnModuleInit } from '@nestjs/common';
 import { Pool } from 'pg';
 import { ReadingRepositoryPort } from '../../application/ports/reading.repository.port';
+import { MEASUREMENT_TYPES } from '../../domain/value-objects/measurement-type';
 import { Reading } from '../../domain/value-objects/reading';
 import { PostgresConfig } from '../config/monitoring.config';
 
@@ -58,25 +59,16 @@ export class PostgresReadingRepository implements ReadingRepositoryPort, OnModul
     );
   }
 
-  async findLatestPerSensor(pointId: string): Promise<Reading[]> {
-    const { rows } = await this.pool.query<ReadingRow>(
-      `SELECT DISTINCT ON (sensor_id) ${COLUMNS}
-         FROM readings
-        WHERE point_id = $1
-        ORDER BY sensor_id, recorded_at DESC, id DESC`,
-      [pointId],
-    );
-    return rows.map(toReading);
-  }
-
   async findRecent(pointId: string, limit: number): Promise<Reading[]> {
+    // Old rows may have a type that no longer exists, such as vibration.
     const { rows } = await this.pool.query<ReadingRow>(
       `SELECT ${COLUMNS}
          FROM readings
         WHERE point_id = $1
+          AND type = ANY($2)
         ORDER BY recorded_at DESC, id DESC
-        LIMIT $2`,
-      [pointId, limit],
+        LIMIT $3`,
+      [pointId, MEASUREMENT_TYPES, limit],
     );
     return rows.map(toReading);
   }

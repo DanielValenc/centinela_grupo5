@@ -1,6 +1,5 @@
 import { BadRequestException, Controller, DefaultValuePipe, Get, Param, ParseIntPipe, Query } from '@nestjs/common';
 import { GetMonitoringPointStatusUseCase } from '../../application/use-cases/get-monitoring-point-status.use-case';
-import { TrafficLight } from '../../domain/value-objects/traffic-light';
 
 const MAX_READINGS = 100;
 
@@ -13,7 +12,6 @@ interface ReadingResponse {
 
 interface MonitoringPointStatusResponse {
   pointId: string;
-  status: TrafficLight;
   readings: ReadingResponse[];
 }
 
@@ -34,7 +32,6 @@ export class MonitoringPointStatusController {
 
     return {
       pointId: result.pointId,
-      status: result.status,
       readings: result.readings.map((reading) => ({
         sensorId: reading.sensorId,
         type: reading.type,

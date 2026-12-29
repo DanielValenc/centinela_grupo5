@@ -9,7 +9,7 @@ import re
 from dataclasses import dataclass
 from datetime import datetime, timezone
 
-MEASUREMENT_TYPES = ("inclination", "vibration", "crack")
+MEASUREMENT_TYPES = ("inclination", "crack", "soil_moisture", "rain", "water_level")
 
 # Un identificador que no contiene "/", "+" ni "#" se puede usar dentro de un tópico.
 _ID_PATTERN = re.compile(r"^[A-Za-z0-9_-]+$")

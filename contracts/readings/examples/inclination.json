@@ -1,0 +1,6 @@
+{
+  "sensorId": "inclination-sensor-1",
+  "type": "inclination",
+  "value": -0.12,
+  "timestamp": "2026-12-23T15:00:00.000Z"
+}

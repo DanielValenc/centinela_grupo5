@@ -17,7 +17,7 @@ Se trata de vender seguridad, no una app: sensores en la casa y un servicio que 
 1. **Instalar:** el residente se registra y pide la visita. Un técnico evalúa la casa, instala los sensores y la central, y la activa.
 2. **Aprender:** se registran las primeras lecturas para conocer el comportamiento normal de la casa.
 3. **Vigilar:** las lecturas se cruzan con la lluvia reciente (Open-Meteo), el historial de lluvias del INAMHI y los sismos del Instituto Geofísico.
-4. **Evaluar:** la IA detecta anomalías y evalúa el riesgo.
+4. **Evaluar:** la IA detecta anomalías y Alertas decide el nivel de riesgo.
 5. **Alertar:** avisa la app y suena la sirena de la casa, aunque no haya internet.
 6. **Respaldar:** la alerta se sella en blockchain.
 
@@ -183,6 +183,23 @@ El archivo `.env` no se sube al repo. Las claves de `.env.example` son solo para
 
    Debe aparecer `Conectado al broker MQTT`. Antes puede salir un aviso de lecturas en espera: es normal.
 
+### Escenarios del simulador
+
+La variable `SIM_SCENARIO` elige qué lecturas se simulan. Es opcional: si no está en tu `.env`, usa `normal`.
+
+| Valor    | Qué simula                                                                    |
+| -------- | ----------------------------------------------------------------------------- |
+| `normal` | Los cinco sensores se quedan en su valor normal.                              |
+| `flood`  | Inundación: suben la lluvia y el nivel de agua, y luego vuelven a lo normal.  |
+
+`flood` dura 6 minutos: 2 normales, 2 de subida, 1 en el máximo y 1 de bajada. Después se queda en normal. Para usarlo, pon `SIM_SCENARIO=flood` en tu `.env` y vuelve a crear el simulador:
+
+```bash
+docker compose up -d --build --force-recreate simulator
+```
+
+Ese mismo comando lo empieza de nuevo.
+
 ### Servicios y puertos
 
 Los servicios con ruta `/health` se comprueban en `http://localhost:PUERTO/health`.
@@ -305,6 +322,7 @@ centinela_grupo5/
 │   ├── inspection/       # Inspección (NestJS)
 │   ├── evidence/         # Evidencia (NestJS)
 │   └── external-data/    # Datos externos (Python + FastAPI)
+├── contracts/            # Formato y ejemplos de los mensajes compartidos
 ├── simulator/            # Simulador de sensores por MQTT (Python)
 ├── infra/                # Configuración de Mosquitto y PostgreSQL
 ├── mobile/               # App (React Native + Expo), en desarrollo

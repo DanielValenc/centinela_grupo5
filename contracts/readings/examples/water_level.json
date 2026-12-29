@@ -1,0 +1,6 @@
+{
+  "sensorId": "water_level-sensor-1",
+  "type": "water_level",
+  "value": 0.8,
+  "timestamp": "2026-12-23T15:00:00.000Z"
+}
