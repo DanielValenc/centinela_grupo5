@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Centinela · maqueta 3D</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+</head>
+<body>
+  <canvas id="escena"></canvas>
+  <div id="alarma" role="alert" hidden></div>
+  <div id="celular" hidden>
+    <div class="notificacion">
+      <small>🛡️ CENTINELA · ahora</small>
+      <strong>⚠️ Alerta en tu casa</strong>
+      <span>No vuelvas. Ve a la zona segura.</span>
+    </div>
+    <small class="pie">Lo que llega al celular (simulado)</small>
+  </div>
+  <aside>
+    <h1>Casa de prueba</h1>
+    <p id="estado" role="status">Conectando…</p>
+    <div class="modos" aria-label="Escenario">
+      <button id="quebrada" aria-pressed="true">🌊 Junto a la quebrada</button>
+      <button id="ladera" aria-pressed="false">⛰️ En ladera</button>
+    </div>
+    <div class="modos" aria-label="Tamaño de la casa">
+      <button id="piso1" aria-pressed="true">🏠 1 piso</button>
+      <button id="piso2" aria-pressed="false">🏢 2 pisos</button>
+    </div>
+    <div class="modos">
+      <button id="vivo" aria-pressed="true">En vivo</button>
+      <button id="probar" aria-pressed="false">Probar a mano</button>
+    </div>
+    <div class="modos">
+      <button id="tormenta">▶ Simular tormenta</button>
+      <button id="interior" aria-pressed="false">Ver interior</button>
+    </div>
+    <div class="modos">
+      <button id="sonido" aria-pressed="true">🔊 Sonido activado</button>
+    </div>
+    <p id="personas" role="status"></p>
+    <div id="sensores"></div>
+    <p class="nota">Los colores son de demostración: Alertas todavía no calcula el riesgo.
+      La inclinación y la grieta se exageran para que se noten.</p>
+  </aside>
+  <script type="module" src="maqueta.js"></script>
+</body>
+</html>
