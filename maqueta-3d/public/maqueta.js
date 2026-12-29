@@ -65,6 +65,19 @@ function textura(dibujar, repetirX = 1, repetirY = 1) {
   t.anisotropy = renderer.capabilities.getMaxAnisotropy();
   return t;
 }
+// Fotos reales de Poly Haven (CC0). Si alguna falta, se usa el dibujo.
+async function foto(nombre, respaldo) {
+  try {
+    const t = await new THREE.TextureLoader().loadAsync(`texturas/${nombre}_diff_1k.jpg`);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.copy(respaldo.repeat);
+    t.anisotropy = respaldo.anisotropy;
+    return t;
+  } catch {
+    return respaldo;
+  }
+}
 const granos = (base, tonos, cantidad, tam) => (g) => {
   g.fillStyle = base;
   g.fillRect(0, 0, 256, 256);
@@ -79,15 +92,15 @@ function vestir(malla, mapa) {
   malla.material.roughness = 0.95;
   malla.material.needsUpdate = true;
 }
-const pasto = textura(granos('#6f9646', ['#5d8138', '#82a852', '#4f7030', '#93b560'], 5000, 3), 4, 4);
-const tierra = textura(granos('#93744b', ['#7a5d3a', '#a98a5e', '#66492d', '#b8a084'], 4000, 4), 2, 2);
-const yeso = textura(granos('#ece3d1', ['#e2d7c2', '#f4eee1', '#d8ccb4'], 2500, 3), 2, 1);
-const madera = textura((g) => {
+const pasto = await foto('aerial_grass_rock', textura(granos('#6f9646', ['#5d8138', '#82a852', '#4f7030', '#93b560'], 5000, 3), 4, 4));
+const tierra = await foto('brown_mud_leaves_01', textura(granos('#93744b', ['#7a5d3a', '#a98a5e', '#66492d', '#b8a084'], 4000, 4), 2, 2));
+const yeso = await foto('painted_plaster_wall', textura(granos('#ece3d1', ['#e2d7c2', '#f4eee1', '#d8ccb4'], 2500, 3), 2, 1));
+const madera = await foto('wood_floor_deck', textura((g) => {
   granos('#b98f5f', ['#a67c4d', '#c9a273'], 900, 3)(g);
   g.fillStyle = '#7d5a35';
   for (let y = 0; y < 256; y += 32) g.fillRect(0, y, 256, 2);
-}, 2, 2);
-const tejas = textura((g) => {
+}, 2, 2));
+const tejas = await foto('roof_09', textura((g) => {
   g.fillStyle = '#7d2f22';
   g.fillRect(0, 0, 256, 256);
   for (let fila = 0; fila < 8; fila++) {
@@ -101,7 +114,7 @@ const tejas = textura((g) => {
       g.fillRect(x + 1, fila * 32, 30, 4);
     }
   }
-}, 2, 1.5);
+}, 2, 1.5));
 const ondas = textura((g) => {
   g.fillStyle = '#ffffff';
   g.fillRect(0, 0, 256, 256);
@@ -657,7 +670,7 @@ const vidrio = new THREE.MeshStandardMaterial({ color: 0x8db6cc, metalness: 0.6,
 casa.traverse((o) => {
   if (o.isMesh && o.material.color.getHex() === 0x8fbcd4) o.material = vidrio;
 });
-const ladrillo = textura((g) => {
+const ladrillo = await foto('red_brick', textura((g) => {
   g.fillStyle = '#b9ab98';
   g.fillRect(0, 0, 256, 256);
   for (let f = 0; f < 8; f++) {
@@ -666,7 +679,7 @@ const ladrillo = textura((g) => {
       g.fillRect(c * 64 + (f % 2) * 32 + 2, f * 32 + 2, 60, 28);
     }
   }
-}, 3, 0.5);
+}, 3, 0.5));
 const fachada = new THREE.Group(); // se oculta al ver el interior
 casa.add(fachada);
 const pieza = (w, h, d, color, x, y, z, padre = fachada) => caja(w, h, d, color, x, y, z, padre);
@@ -890,8 +903,8 @@ document.getElementById('vivo').addEventListener('click', () => modo(true));
 document.getElementById('probar').addEventListener('click', () => modo(false));
 
 // ---------- Animación ----------
-const colorSeco = new THREE.Color(0xffffff);
-const colorMojado = new THREE.Color(0x7f8a86);
+const colorSeco = new THREE.Color().setRGB(0.95, 1.55, 0.85); // aviva el verde de la foto
+const colorMojado = new THREE.Color().setRGB(0.45, 0.7, 0.5);
 const reloj = new THREE.Clock();
 
 const ambiente = crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, desborde, sirena, arbol });
