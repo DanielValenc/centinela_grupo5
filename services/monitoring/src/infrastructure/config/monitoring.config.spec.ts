@@ -16,7 +16,13 @@ const POSTGRES_ENV = {
   POSTGRES_SCHEMA: "monitoring",
 };
 
-const FULL_ENV = { ...MQTT_ENV, ...POSTGRES_ENV };
+const RABBITMQ_URL = "amqp://user:password@rabbitmq:5672";
+
+const FULL_ENV = {
+  ...MQTT_ENV,
+  ...POSTGRES_ENV,
+  RABBITMQ_URL,
+};
 
 describe("loadMqttConfig", () => {
   it("reads the credentials and keeps them out of the url", () => {
@@ -72,5 +78,23 @@ describe("overflowHeightMeters", () => {
     expect(() =>
       loadMonitoringConfig({ ...FULL_ENV, OVERFLOW_HEIGHT_METERS: "abc" }),
     ).toThrow("Environment variable OVERFLOW_HEIGHT_METERS must be a number");
+  });
+});
+
+describe("loadMonitoringConfig", () => {
+  it("reads the RabbitMQ url", () => {
+    const url = "amqp://user:password@rabbitmq:5672";
+
+    expect(
+      loadMonitoringConfig({ ...FULL_ENV, RABBITMQ_URL: url }).rabbitmq,
+    ).toEqual({ url });
+  });
+
+  it("fails without the RabbitMQ url", () => {
+    const { RABBITMQ_URL: _removed, ...envWithoutRabbit } = FULL_ENV;
+
+    expect(() => loadMonitoringConfig(envWithoutRabbit)).toThrow(
+      "Missing environment variable RABBITMQ_URL",
+    );
   });
 });

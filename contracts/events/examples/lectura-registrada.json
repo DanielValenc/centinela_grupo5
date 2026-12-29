@@ -1,0 +1,10 @@
+{
+  "eventId": "3f2504e0-4f89-41d3-9a0c-0305e82c3301",
+  "pointId": "demo-point-1",
+  "sensorId": "water_level-sensor-1",
+  "type": "water_level",
+  "value": 40,
+  "unit": "%",
+  "deviation": null,
+  "timestamp": "2026-12-23T15:00:00.000Z"
+}
