@@ -961,5 +961,34 @@ pintar();
 leer();
 setInterval(leer, 2000);
 
+// ---------- Enviar al sistema ----------
+let enviando = false;
+const envio = document.getElementById('envio');
+async function enviar() {
+  if (!enviando) return;
+  // En vivo no se envía: se devolvería al sistema lo que acaba de llegar de él.
+  if (enVivo) {
+    envio.textContent = 'Elige "Probar a mano" o "Simular tormenta" para enviar.';
+    return;
+  }
+  const { water_level, ...resto } = valores;
+  // El sistema recibe el agua en metros, como la envía el simulador.
+  const datos = { ...resto, water_level: (water_level / 100) * DESBORDE_METROS };
+  try {
+    const respuesta = await fetch('/api/enviar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
+    if (!respuesta.ok) throw new Error(respuesta.status);
+    const { sent } = await respuesta.json();
+    envio.textContent = `📡 ${sent} lecturas enviadas · ${new Date().toLocaleTimeString('es-EC')}`;
+  } catch {
+    envio.textContent = '⚠️ No se pudo enviar. Revisa Docker y reinicia la maqueta (npm start).';
+  }
+}
+setInterval(enviar, 2000);
+document.getElementById('enviar').addEventListener('click', (e) => {
+  enviando = !enviando;
+  e.target.setAttribute('aria-pressed', enviando);
+  envio.textContent = enviando ? 'Conectando…' : '';
+  enviar();
+});
 elegirEscenario('quebrada');
 renderer.setAnimationLoop(cuadro);

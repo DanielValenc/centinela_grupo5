@@ -35,3 +35,5 @@ button { min-height: 34px; }
 #celular .pie { display: block; margin-top: 10px; text-align: center; color: #aab4be; }
 @keyframes vibrar { 25% { transform: translateX(-4px); } 75% { transform: translateX(4px); } }
 @media (max-width: 640px) { #celular { width: 190px; top: 80px; bottom: auto; right: 8px; } }
+#envio { margin: 0 0 8px; font-size: 12px; }
+#envio:empty { display: none; }
