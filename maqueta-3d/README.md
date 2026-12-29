@@ -36,9 +36,9 @@ Vista 3D de la casa de prueba, conectada a las lecturas del simulador.
 - Una persona fuera de casa recibe el aviso en el celular (simulado) y va a la zona segura en vez de volver.
 - Es una animación para explicar el objetivo; no mide tiempos reales de evacuación.
 
-## Enviar al sistema
+## Envío automático
 
-Con **📡 Enviar al sistema** activado, la maqueta publica sus cinco valores cada 2 segundos en MQTT
+Viene activado (**📡 Envío automático**). Al mover un sensor o simular la tormenta, la maqueta publica sus cinco valores en MQTT
 (`centinela/points/demo-point-1/readings`), igual que el simulador, y Monitoreo los guarda.
 
 - Solo envía en "Probar a mano" o "Simular tormenta".
