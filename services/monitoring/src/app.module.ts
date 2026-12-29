@@ -1,8 +1,10 @@
 import { Module } from '@nestjs/common';
+import { EVENT_PUBLISHER } from './application/ports/event-publisher.port';
 import { READING_REPOSITORY, ReadingRepositoryPort } from './application/ports/reading.repository.port';
 import { GetMonitoringPointStatusUseCase } from './application/use-cases/get-monitoring-point-status.use-case';
 import { IngestReadingUseCase } from './application/use-cases/ingest-reading.use-case';
 import { loadMonitoringConfig, MONITORING_CONFIG, MonitoringConfig } from './infrastructure/config/monitoring.config';
+import { RabbitMqEventPublisher } from './infrastructure/messaging/rabbitmq-event-publisher';
 import { MqttReadingSubscriber } from './infrastructure/mqtt/mqtt-reading.subscriber';
 import { PostgresReadingRepository } from './infrastructure/persistence/postgres-reading.repository';
 import { HealthController } from './interfaces/http/health.controller';
@@ -16,6 +18,11 @@ import { ReadingConsumer } from './interfaces/mqtt/reading.consumer';
     {
       provide: READING_REPOSITORY,
       useFactory: (config: MonitoringConfig) => new PostgresReadingRepository(config.postgres),
+      inject: [MONITORING_CONFIG],
+    },
+    {
+      provide: EVENT_PUBLISHER,
+      useFactory: (config: MonitoringConfig) => new RabbitMqEventPublisher(config.rabbitmq),
       inject: [MONITORING_CONFIG],
     },
     {
