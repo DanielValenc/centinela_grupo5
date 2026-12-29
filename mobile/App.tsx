@@ -4,11 +4,14 @@ import { useState } from 'react';
 import { StyleSheet, View } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { avisosDePrueba } from './src/data/avisosDePrueba';
+import puntoDePrueba from './src/data/puntoF01.json';
 import viviendaDePrueba from './src/data/vivienda.json';
 import { DestinoNav } from './src/components/organisms/NavResidente';
 import { AvisosScreen } from './src/screens/AvisosScreen';
+import { DetallePuntoScreen } from './src/screens/DetallePuntoScreen';
 import { MapaScreen } from './src/screens/MapaScreen';
 import { colores } from './src/theme';
+import { PuntoMonitoreado } from './src/types/punto';
 import { Vivienda, ViviendaRecibida } from './src/types/vivienda';
 import { traducirNivelRiesgo } from './src/utils/nivelRiesgo';
 
@@ -27,7 +30,7 @@ export default function App() {
     Inter_700Bold,
   });
   // Cambio de pantalla provisional, hasta que el equipo agregue la navegación.
-  const [pantalla, setPantalla] = useState<'avisos' | 'mapa'>('mapa');
+  const [pantalla, setPantalla] = useState<'avisos' | 'mapa' | 'detalle'>('mapa');
   if (!fuentesListas && !errorDeFuentes) return null;
 
   const irA = (destino: DestinoNav) => {
@@ -44,8 +47,15 @@ export default function App() {
           {pantalla === 'mapa' ? (
             <MapaScreen
               vivienda={VIVIENDA}
-              onSeleccionarVivienda={(vivienda) => console.log('Vivienda:', vivienda.id)}
+              // Provisional: la vista técnica (pantalla 22) se abre desde aquí hasta que haya navegación por roles.
+              onSeleccionarVivienda={() => setPantalla('detalle')}
               onIrA={irA}
+            />
+          ) : pantalla === 'detalle' ? (
+            <DetallePuntoScreen
+              punto={puntoDePrueba as PuntoMonitoreado}
+              onBack={() => setPantalla('mapa')}
+              onVerEvidencia={(punto) => console.log('Ver evidencia de', punto.id)}
             />
           ) : (
             <AvisosScreen
