@@ -1,0 +1,74 @@
+# Maqueta 3D de Centinela
+
+Vista 3D de la casa de prueba, conectada a las lecturas del simulador.
+
+## Cómo abrirla
+
+1. En la carpeta principal del proyecto: `docker compose up -d`
+2. En `maqueta-3d`: `npm install` (solo la primera vez) y `npm start`
+3. Abre http://localhost:5180
+
+## Qué se ve
+
+| Sensor | En la maqueta |
+|---|---|
+| Nivel de agua | La quebrada sube; al 100 % se desborda |
+| Lluvia | Más o menos gotas |
+| Humedad del suelo | El pasto se oscurece |
+| Inclinación | La casa se inclina (exagerado) |
+| Fisura | La grieta se ensancha (exagerado) |
+
+- **En vivo:** lecturas del simulador, cada 2 segundos.
+- **Probar a mano:** controles para mover cada sensor; no son lecturas reales.
+- Los colores son de demostración: el riesgo lo calculará Alertas.
+
+## Escenarios
+
+| Escenario | Sensores | Qué pasa en la tormenta |
+|---|---|---|
+| Junto a la quebrada | Nivel de agua, lluvia, fisura | La quebrada sube e inunda la casa |
+| En ladera | Lluvia, humedad del suelo, inclinación, fisura | El suelo se satura y la tierra se desliza contra la casa |
+
+## Evacuación
+
+- Casa de 1 piso (3 personas) o de 2 pisos (5 personas).
+- Cuando suena la alarma, salen hacia el punto seguro: lo alto si la casa está junto a la quebrada, lejos de la tierra si está en ladera.
+- Una persona fuera de casa recibe el aviso en el celular (simulado) y va a la zona segura en vez de volver.
+- Es una animación para explicar el objetivo; no mide tiempos reales de evacuación.
+
+## Envío automático
+
+Viene activado (**📡 Envío automático**). Al mover un sensor o simular la tormenta, la maqueta publica en MQTT los sensores de la casa elegida
+(quebrada: agua, lluvia y fisura; ladera: lluvia, humedad, inclinación y fisura)
+(`centinela/points/demo-point-1/readings`), igual que el simulador, y Monitoreo los guarda.
+
+- Solo envía en "Probar a mano" o "Simular tormenta".
+- Usa el usuario del simulador, leído del `.env` de la carpeta principal.
+- Apaga antes el simulador para no mezclar datos: `docker compose stop simulator` (en la carpeta principal).
+
+## Escena
+
+La casa principal es la que tiene los sensores. El barrio (`barrio.js`), los muebles (`interior.js`) y el
+paisaje (`ambiente.js`) son decoración; con "Ver interior" se ven los muebles y la familia.
+
+## Texturas
+
+Las fotos de `public/texturas` son de [Poly Haven](https://polyhaven.com), con licencia CC0 (uso libre):
+aerial_grass_rock, brown_mud_leaves_01, painted_plaster_wall, wood_floor_deck, roof_09 y red_brick.
+
+## Tormenta y alarma
+
+- **Simular tormenta:** un minuto de demostración: llueve, se moja el suelo, sube la quebrada, suena la alarma, el agua entra a la casa y aparecen la inclinación y la grieta. No son lecturas reales.
+- **Ver interior:** quita el techo y muestra la sirena.
+- La alarma se activa si el agua, la inclinación o la fisura llegan a "alto". Es una regla de demostración.
+
+## Ver una inundación con el simulador
+
+En PowerShell, en la carpeta principal:
+
+```
+$env:SIM_SCENARIO="flood"; docker compose up -d --force-recreate --no-deps simulator
+```
+
+Tarda 2 minutos en empezar a subir, sube durante 2 minutos, se mantiene 1 y baja en 1.
+Para volver a lo normal, lo mismo con `"normal"`.

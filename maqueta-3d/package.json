@@ -1,0 +1,13 @@
+{
+  "name": "centinela-maqueta-3d",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "mqtt": "^5.18.1",
+    "three": "^0.188.0"
+  }
+}
