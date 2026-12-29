@@ -544,34 +544,51 @@ const escalones = casa.children.filter((o) => o.name === 'escalon');
 escalones.forEach((e) => (e.visible = false));
 
 // ---------- Personas ----------
-function persona(color, tam) {
+function persona(color, tam, { piel = 0xe0ac86, pelo = 0x3b2b22, baston = false } = {}) {
   const g = new THREE.Group();
-  const material = new THREE.MeshStandardMaterial({ color });
-  const cuerpo = new THREE.Mesh(new THREE.CapsuleGeometry(0.15, 0.34, 4, 10), material);
-  cuerpo.position.y = 0.62;
-  const cabeza = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), new THREE.MeshStandardMaterial({ color: 0xe0ac86 }));
-  cabeza.position.y = 1.08;
-  g.add(cuerpo, cabeza);
-  const piernas = [-0.08, 0.08].map((x) => {
-    const cadera = new THREE.Group();
-    cadera.position.set(x, 0.42, 0);
-    caja(0.09, 0.42, 0.1, 0x33415c, 0, -0.21, 0, cadera);
-    g.add(cadera);
-    return cadera;
+  const liso = (c) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 });
+  const pieza = (geometria, c, x, y, z, padre = g) => {
+    const m = new THREE.Mesh(geometria, liso(c));
+    m.position.set(x, y, z);
+    m.castShadow = true;
+    padre.add(m);
+    return m;
+  };
+  pieza(new THREE.CapsuleGeometry(0.14, 0.3, 4, 12), color, 0, 0.66, 0).scale.z = 0.75;
+  pieza(new THREE.CylinderGeometry(0.05, 0.05, 0.08, 10), piel, 0, 0.95, 0);
+  pieza(new THREE.SphereGeometry(0.135, 18, 14), piel, 0, 1.09, 0);
+  pieza(new THREE.SphereGeometry(0.145, 18, 10, 0, Math.PI * 2, 0, Math.PI * 0.55), pelo, 0, 1.11, -0.012).rotation.x = -0.35;
+  for (const x of [-0.045, 0.045]) pieza(new THREE.SphereGeometry(0.018, 8, 6), 0x1d1d1d, x, 1.1, 0.128);
+  const miembro = (x, y, dibujar) => {
+    const pivote = new THREE.Group();
+    pivote.position.set(x, y, 0);
+    g.add(pivote);
+    dibujar(pivote);
+    return pivote;
+  };
+  const pierna = (x) => miembro(x, 0.44, (p) => {
+    pieza(new THREE.CapsuleGeometry(0.052, 0.28, 3, 8), 0x33415c, 0, -0.2, 0, p);
+    pieza(new THREE.BoxGeometry(0.1, 0.07, 0.17), 0x26201c, 0, -0.39, 0.035, p);
   });
-  cuerpo.castShadow = cabeza.castShadow = true;
+  const brazo = (x) => miembro(x, 0.83, (p) => {
+    pieza(new THREE.CapsuleGeometry(0.04, 0.24, 3, 8), color, 0, -0.14, 0, p);
+    pieza(new THREE.SphereGeometry(0.043, 8, 6), piel, 0, -0.31, 0, p);
+  });
+  const izquierda = pierna(-0.07), derecha = pierna(0.07), brazoDer = brazo(0.2), brazoIzq = brazo(-0.2);
+  if (baston) pieza(new THREE.CylinderGeometry(0.016, 0.016, 0.62, 8), 0x6b4a32, 0.29, 0.31, 0.06);
   g.scale.setScalar(tam);
   escena.add(g);
-  return { g, piernas };
+  // El orden alterna el balanceo: cada brazo va al contrario de la pierna de su lado.
+  return { g, piernas: [izquierda, derecha, brazoDer, brazoIzq], brazoDer };
 }
 // [color, tamaño, posición dentro de la casa (x, y, z)]
 const PERSONAS = [
-  [0x2f6fdb, 1, [-1.2, 0.08, -0.3]],
-  [0xd6456b, 0.95, [-0.2, 0.08, 0.8]],
-  [0xf2a71b, 0.7, [-0.9, 0.08, 0.3]],
-  [0x2a9d8f, 1, [-1.1, 2.28, -0.3]],
-  [0x8e5bd1, 0.75, [0.2, 2.28, 0.3]],
-].map(([color, tam, casaPos], i) => ({ ...persona(color, tam), inicio: casaPos, i, camino: null, tramo: 0 }));
+  [0x2f6fdb, 1, [-0.6, 0.08, -0.3]],
+  [0xd6456b, 0.95, [0.2, 0.08, 0.6], { pelo: 0x1f1612, piel: 0xc98f6b }],
+  [0xf2a71b, 0.68, [-0.4, 0.08, 0.6], { pelo: 0x7a4a24 }],
+  [0x2a9d8f, 0.95, [-0.6, 2.28, -0.3], { pelo: 0xd9d9d9, baston: true }],
+  [0x8e5bd1, 0.75, [0.2, 2.28, 0.3], { piel: 0xb87c58 }],
+].map(([color, tam, casaPos, rasgos], i) => ({ ...persona(color, tam, rasgos), inicio: casaPos, i, camino: null, tramo: 0 }));
 
 const punto = new THREE.Group();
 const disco = new THREE.Mesh(new THREE.CircleGeometry(1.1, 32), new THREE.MeshStandardMaterial({ color: 0x1f9d55, transparent: true, opacity: 0.75 }));
@@ -726,6 +743,7 @@ const celular = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.24, 0.03), new THRE
 celular.position.set(0.19, 0.78, 0.17);
 celular.rotation.x = -0.5;
 movil.g.add(celular);
+movil.brazoDer.visible = false; // ese brazo sostiene el celular
 caja(0.06, 0.06, 0.24, 0xe0ac86, 0.19, 0.72, 0.08, movil.g); // brazo
 const rotulo = document.createElement('canvas');
 rotulo.width = 320;
