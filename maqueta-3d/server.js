@@ -9,7 +9,7 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT ?? 5180);
 const MONITORING = process.env.MONITORING_URL ?? 'http://localhost:3002';
 const POINT = process.env.POINT_ID ?? 'demo-point-1';
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css' };
+const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg' };
 const FOLDERS = [['/three/', join(ROOT, 'node_modules', 'three', sep)], ['/', join(ROOT, 'public', sep)]];
 
 // ---------- Envío al sistema, igual que el simulador ----------
