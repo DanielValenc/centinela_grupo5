@@ -896,6 +896,9 @@ const reloj = new THREE.Clock();
 
 const ambiente = crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, desborde, sirena, arbol });
 
+sol.shadow.bias = -0.0004;
+sol.shadow.normalBias = 0.06; // evita las rayas oscuras en el terreno
+
 function cuadro() {
   const dt = Math.min(reloj.getDelta(), 0.05);
   const suave = 1 - Math.exp(-3 * dt);
