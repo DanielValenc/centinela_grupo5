@@ -3,6 +3,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { crearAmbiente } from './ambiente.js';
 import { crearBarrio } from './barrio.js';
+import { crearInterior } from './interior.js';
 
 // medio y alto son límites de DEMOSTRACIÓN, no las reglas del sistema.
 const SENSORES = {
@@ -909,6 +910,7 @@ const colorMojado = new THREE.Color().setRGB(0.45, 0.7, 0.5);
 const reloj = new THREE.Clock();
 
 const barrio = crearBarrio({ escena, yeso, tejas });
+const interior = crearInterior({ casa, piso2 });
 const ambiente = crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, desborde, sirena, arbol });
 
 sol.shadow.bias = -0.0004;
@@ -966,6 +968,7 @@ function cuadro() {
 
   ambiente(dt, { tormenta, rayo, destello });
   barrio(dt, { lluviaMm: mostrados.rain, tormenta, inundacion });
+  interior(dt, { inundacion, dosPisos: pisos === 2 });
 
   controles.update();
   renderer.render(escena, camara);
