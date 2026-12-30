@@ -81,3 +81,10 @@ $env:SIM_SCENARIO="flood"; docker compose up -d --force-recreate --no-deps simul
 
 Tarda 2 minutos en empezar a subir, sube durante 2 minutos, se mantiene 1 y baja en 1.
 Para volver a lo normal, lo mismo con `"normal"`.
+
+## Con y sin Centinela
+
+Las casas con escudo tienen el servicio: al sonar la alarma sus familias salen a la zona segura. Las demás se
+enteran tarde y quedan en el techo. Al pulsar una casa se ve su dueño y sus sensores. Los vecinos son de ejemplo.
+
+Las casas vecinas con Centinela también envían lecturas: Lucía como `demo-point-3` y Rosa como `demo-point-4`.
