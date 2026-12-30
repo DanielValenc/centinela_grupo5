@@ -8,12 +8,13 @@ import mqtt from 'mqtt';
 const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT ?? 5180);
 const MONITORING = process.env.MONITORING_URL ?? 'http://localhost:3002';
-const POINT = process.env.POINT_ID ?? 'demo-point-1';
+// Cada casa tiene su propio punto de monitoreo: así los datos de una no salen en la otra.
+const POINTS = ['demo-point-1', 'demo-point-2']; // María (quebrada) y Carlos (ladera)
+const pointOf = (id) => (POINTS.includes(id) ? id : POINTS[0]);
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg' };
 const FOLDERS = [['/three/', join(ROOT, 'node_modules', 'three', sep)], ['/', join(ROOT, 'public', sep)]];
 
 // ---------- Envío al sistema, igual que el simulador ----------
-const TOPIC = `centinela/points/${POINT}/readings`;
 const SENSORS = ['water_level', 'rain', 'soil_moisture', 'inclination', 'crack'];
 const ENV_FILE = process.env.CENTINELA_ENV ?? join(ROOT, '..', '.env');
 let broker = null;
@@ -42,16 +43,17 @@ async function send(req, res) {
   const values = JSON.parse(body);
   const client = await connectBroker();
   if (!client.connected) throw new Error('sin conexión con Mosquitto');
+  const topic = `centinela/points/${pointOf(values.punto)}/readings`;
   const timestamp = new Date().toISOString();
   const readings = SENSORS.filter((type) => Number.isFinite(values[type]))
     .map((type) => ({ sensorId: `${type}-sensor-1`, type, value: values[type], timestamp }));
-  await Promise.all(readings.map((reading) => client.publishAsync(TOPIC, JSON.stringify(reading), { qos: 1 })));
+  await Promise.all(readings.map((reading) => client.publishAsync(topic, JSON.stringify(reading), { qos: 1 })));
   res.writeHead(200, { 'content-type': 'application/json' });
   res.end(JSON.stringify({ sent: readings.length }));
 }
 
 createServer(async (req, res) => {
-  const path = new URL(req.url, 'http://localhost').pathname;
+  const { pathname: path, searchParams } = new URL(req.url, 'http://localhost');
   try {
     if (path === '/api/enviar') {
       // Exigir JSON impide que otra página web publique sin permiso del navegador.
@@ -66,7 +68,7 @@ createServer(async (req, res) => {
       });
     }
     if (path === '/api/lecturas') {
-      const answer = await fetch(`${MONITORING}/monitoring-points/${POINT}/status?limit=50`, { signal: AbortSignal.timeout(3000) });
+      const answer = await fetch(`${MONITORING}/monitoring-points/${pointOf(searchParams.get('punto'))}/status?limit=50`, { signal: AbortSignal.timeout(3000) });
       res.writeHead(answer.status, { 'content-type': 'application/json', 'cache-control': 'no-store' });
       return res.end(await answer.text());
     }
