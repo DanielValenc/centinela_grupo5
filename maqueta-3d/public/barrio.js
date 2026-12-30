@@ -3,10 +3,10 @@ import * as THREE from 'three';
 
 // [x, z, giro, ancho, fondo, alto, color de pared, color de techo]
 export const LOTES = [
-  [-1.4, -9.6, 0, 2.6, 2.8, 1.8, 0xf4c9a0, 0xb4533c],
-  [0.2, -14.2, 0.15, 2.4, 2.4, 3.0, 0xbcd8e8, 0x8a5a48],
-  [-1.2, 9.8, -0.1, 2.7, 2.6, 1.9, 0xd9e8c4, 0x9c4a38],
-  [0.0, 14.6, 0, 2.5, 2.8, 1.7, 0xf2e3a8, 0xa85a3e],
+  [-1.4, -6.4, 0, 2.6, 2.8, 1.8, 0xf4c9a0, 0xb4533c],
+  [0.2, -10.4, 0.15, 2.4, 2.4, 3.0, 0xbcd8e8, 0x8a5a48],
+  [-1.2, 7.4, -0.1, 2.7, 2.6, 1.9, 0xd9e8c4, 0x9c4a38],
+  [0.0, 11.4, 0, 2.5, 2.8, 1.7, 0xf2e3a8, 0xa85a3e],
   [9.6, -8.5, Math.PI, 2.6, 3.0, 3.1, 0xe8d0e0, 0x8f4535],
   [10.4, -1.2, Math.PI, 2.4, 2.6, 1.8, 0xfdf3e3, 0xb4533c],
   [9.4, 7.8, Math.PI, 2.8, 2.6, 2.0, 0xcfe3d8, 0x7d4a3a],
@@ -25,12 +25,14 @@ export function crearBarrio({ escena, yeso, tejas }) {
   };
   const liso = (color) => new THREE.MeshStandardMaterial({ color, roughness: 0.9 });
   const puerta = liso(0x6b4a32);
+  const casas = [];
 
   for (const [x, z, giro, ancho, fondo, alto, pared, teja] of LOTES) {
     const g = new THREE.Group();
     g.position.set(x, 0, z);
     g.rotation.y = giro;
     escena.add(g);
+    casas.push(g);
     const muro = new THREE.MeshStandardMaterial({ color: pared, map: yeso, roughness: 0.95 });
     bloque(ancho, alto, fondo, muro, 0, alto / 2, 0, g);
     bloque(ancho + 0.1, 0.25, fondo + 0.1, liso(0x9c8f7a), 0, 0.12, 0, g);
@@ -80,7 +82,10 @@ export function crearBarrio({ escena, yeso, tejas }) {
   const puntos = Array.from({ length: salpicaduras.count }, nuevo);
   const molde = new THREE.Object3D();
 
-  return function actualizar(dt, { lluviaMm, tormenta, inundacion }) {
+  actualizar.casas = casas;
+  return actualizar;
+
+  function actualizar(dt, { lluviaMm, tormenta, inundacion }) {
     const fuerza = Math.min(lluviaMm, 40) / 40;
     const cantidad = Math.round(GOTAS * fuerza);
     geometria.setDrawRange(0, cantidad * 2);
@@ -106,5 +111,5 @@ export function crearBarrio({ escena, yeso, tejas }) {
     }
     salpicaduras.instanceMatrix.needsUpdate = true;
     vidrio.emissiveIntensity = tormenta > 0.3 ? 0.6 : 0.05;
-  };
+  }
 }
