@@ -45,6 +45,17 @@ Respuesta:
 
 Responde `422` si el tipo no existe en Centinela o si `value` no es un número.
 
+## Lecturas por RabbitMQ
+
+Al arrancar, el servicio escucha la cola `ai.LecturaRegistrada` en un hilo aparte y evalúa cada lectura
+apenas llega. El formato está en el [contrato de eventos](../../contracts/events/README.md).
+
+- El resultado queda en el log: `docker compose logs -f ai`.
+- Un `eventId` repetido se evalúa una sola vez (recuerda los últimos 10 000 mientras el servicio está encendido).
+- Un mensaje mal formado se escribe en el log y se descarta.
+- Si RabbitMQ no responde, reintenta cada 5 segundos.
+- Sin la variable `RABBITMQ_URL` el servicio arranca, pero no lee eventos.
+
 ## Pruebas
 
 ```bash
@@ -62,8 +73,9 @@ python -m pytest
 | Caso de uso | `app/application/use_cases/detect_anomaly.py` |
 | Adaptador de IA | `app/infrastructure/ml/isolation_forest_detector.py` |
 | API | `app/interfaces/http/anomalies.py` |
+| Entrada de eventos | `app/interfaces/messaging/reading_consumer.py` |
 
 ## Pendiente
 
-- Leer `LecturaRegistrada` de RabbitMQ y publicar `RiesgoEvaluado` (con `isCritical`, `nearbyRainfall` y `nearbyEarthquake`).
+- Publicar `RiesgoEvaluado` (con `isCritical`, `nearbyRainfall` y `nearbyEarthquake`).
 - Entrenar con lecturas reales cuando existan.
