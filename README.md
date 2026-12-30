@@ -200,6 +200,23 @@ docker compose up -d --build --force-recreate simulator
 
 Ese mismo comando lo empieza de nuevo.
 
+### Maqueta 3D
+
+Vista en el navegador que hace de sensores y muestra qué pasa en una inundación y en un deslizamiento, con casas
+que tienen Centinela y casas que no. Envía sus lecturas por MQTT y Monitoreo las guarda.
+
+Con el proyecto levantado, apaga el simulador para no mezclar datos y abre la maqueta:
+
+```bash
+docker compose stop simulator
+cd maqueta-3d
+npm install
+npm start
+```
+
+Entra en http://localhost:5180 y pulsa **Simular tormenta**. La alarma y los colores son de demostración: el sistema
+todavía no calcula el riesgo. Más detalle en [maqueta-3d/README.md](maqueta-3d/README.md).
+
 ### Servicios y puertos
 
 Los servicios con ruta `/health` se comprueban en `http://localhost:PUERTO/health`.
@@ -324,6 +341,7 @@ centinela_grupo5/
 │   └── external-data/    # Datos externos (Python + FastAPI)
 ├── contracts/            # Formato y ejemplos de los mensajes compartidos
 ├── simulator/            # Simulador de sensores por MQTT (Python)
+├── maqueta-3d/           # Maqueta 3D en el navegador (Node + Three.js)
 ├── infra/                # Configuración de Mosquitto y PostgreSQL
 ├── mobile/               # App (React Native + Expo), en desarrollo
 └── docker-compose.yml    # Entorno local con todos los servicios
