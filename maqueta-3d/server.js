@@ -9,7 +9,8 @@ const ROOT = fileURLToPath(new URL('.', import.meta.url));
 const PORT = Number(process.env.PORT ?? 5180);
 const MONITORING = process.env.MONITORING_URL ?? 'http://localhost:3002';
 // Cada casa tiene su propio punto de monitoreo: así los datos de una no salen en la otra.
-const POINTS = ['demo-point-1', 'demo-point-2']; // María (quebrada) y Carlos (ladera)
+// María (quebrada), Carlos (ladera) y las vecinas Lucía y Rosa.
+const POINTS = ['demo-point-1', 'demo-point-2', 'demo-point-3', 'demo-point-4'];
 const pointOf = (id) => (POINTS.includes(id) ? id : POINTS[0]);
 const APP = process.env.APP_ORIGIN ?? 'http://localhost:8081';
 const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript', '.css': 'text/css', '.jpg': 'image/jpeg' };
