@@ -4,6 +4,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { crearAmbiente } from './ambiente.js';
 import { crearBarrio } from './barrio.js';
 import { crearInterior } from './interior.js';
+import { crearVecinos } from './vecinos.js';
+import { crearAlud } from './alud.js';
 
 // medio y alto son límites de DEMOSTRACIÓN, no las reglas del sistema.
 const SENSORES = {
@@ -156,6 +158,18 @@ desborde.castShadow = false;
 desborde.visible = false;
 desborde.material.map = ondas;
 desborde.material.roughness = 0.2;
+// La inundación es una sola lámina que llega desde el pie de la ladera hasta el horizonte.
+desborde.geometry.dispose();
+desborde.geometry = new THREE.BoxGeometry(53, 1, 100);
+desborde.position.x = 18.5;
+const ondasLejos = ondas.clone();
+ondasLejos.wrapS = ondasLejos.wrapT = THREE.RepeatWrapping;
+ondasLejos.repeat.set(9, 14);
+desborde.material.map = ondasLejos;
+desborde.material.opacity = 0.72;
+desborde.material.metalness = 0.3;
+desborde.material.roughness = 0.12;
+const AZUL_INUNDACION = new THREE.Color(0x5b9fc9);
 const AGUA_CLARA = new THREE.Color(0x3b90cf);
 const AGUA_TURBIA = new THREE.Color(0x8a6f4a);
 
@@ -415,18 +429,20 @@ function pintar() {
 // Cada casa lleva los sensores que corresponden a su riesgo.
 const ESCENARIOS = {
   quebrada: {
+    dueno: 'María', punto: 'demo-point-1',
     sensores: ['water_level', 'rain', 'crack'],
     alarma: ['water_level', 'crack'],
     guion: [['rain', 0, 10, 35], ['soil_moisture', 4, 28, 80], ['water_level', 8, 34, 80], ['water_level', 34, 58, 130], ['crack', 36, 60, 6]],
-    camara: [9, 10, 16],
+    camara: [17, 17, 21],
     mira: [0, 1, 0],
   },
   ladera: {
+    dueno: 'Carlos', punto: 'demo-point-2',
     sensores: ['rain', 'soil_moisture', 'inclination', 'crack'],
     alarma: ['soil_moisture', 'inclination', 'crack'],
     guion: [['rain', 0, 10, 35], ['soil_moisture', 4, 30, 83], ['soil_moisture', 36, 52, 97], ['inclination', 34, 56, 4], ['crack', 38, 60, 8]],
-    camara: [8, 11, 17],
-    mira: [-3.5, 1.5, 0],
+    camara: [27, 29, 42],
+    mira: [8, 1, 2],
   },
 };
 let escenario = 'quebrada';
@@ -445,8 +461,8 @@ const ALTURA_LADERA = 1.6;
 const alturaEn = (x) => Math.max(0, 3.6 * ALTURA_LADERA * (1 - (x + 8) / 4.5));
 const datosTerrones = Array.from({ length: TERRONES }, () => {
   const x0 = -7.4 + Math.random() * 2.6;
-  const x1 = -3.9 + Math.pow(Math.random(), 0.7) * 2.05;
-  const z = (Math.random() - 0.5) * (1.6 + Math.random() * 3.4);
+  const x1 = -3.9 + Math.pow(Math.random(), 0.9) * 15;
+  const z = (Math.random() - 0.5) * (4 + Math.random() * 16);
   return { x0, x1, z, y1: Math.random() * Math.max(0.15, 1.25 - Math.abs(x1 + 2.3) * 0.55 - Math.abs(z) * 0.22),
     retraso: Math.random() * 0.45, tam: 0.5 + Math.random() * 1.1, giro: Math.random() * 6 };
 });
@@ -468,7 +484,9 @@ escena.add(cicatriz);
 let deslizado = 0;
 function moverTierra(dt) {
   const enLadera = escenario === 'ladera';
-  const meta = enLadera ? Math.min(Math.max((mostrados.soil_moisture - 85) / 11, 0), 1) : 0;
+  // La tierra cae unos segundos después de la alarma, para que se vea la salida.
+  const peligro = mostrados.soil_moisture >= 80 || mostrados.inclination >= 3;
+  const meta = enLadera && peligro && avisadas !== null && todosASalvo !== null ? 1 : 0;
   deslizado += Math.sign(meta - deslizado) * Math.min(Math.abs(meta - deslizado), dt * 0.22);
   terrones.visible = cicatriz.visible = deslizado > 0.005;
   cicatriz.scale.set(1.4 * deslizado + 0.01, 2.6 * deslizado + 0.01, 1);
@@ -483,10 +501,14 @@ function moverTierra(dt) {
   });
   molde.rotation.set(0, 0, 0);
   terrones.instanceMatrix.needsUpdate = true;
+  alud(dt, deslizado, reloj.elapsedTime);
 }
+const alud = crearAlud({ escena, tierra, alturaEn });
 
 function elegirEscenario(nombre) {
   escenario = nombre;
+  document.querySelector('h1').textContent = `Casa de ${ESCENARIOS[nombre].dueno}`;
+  Object.assign(valores, CALMA); // los datos de una casa no se quedan en la otra
   const enLadera = nombre === 'ladera';
   inicioTormenta = null;
   deslizado = 0;
@@ -604,12 +626,11 @@ const habitantes = () => [...(pisos === 2 ? PERSONAS : PERSONAS.slice(0, 3)), mo
 function refugio() {
   return escenario === 'quebrada'
     ? { base: [-6.6, 3.6 * (1 - 1.4 / 4.5), -3.2], ruta: [[1.9, 0, -0.8], [1.9, 0, -3.2], [-3.4, 0, -3.2]] }
-    : { base: [6.3, 0.02, 2.2], ruta: [[1.9, 0, -0.8], [2.8, 0, 0.6]] };
+    : { base: [19.5, 0.02, 2.6], ruta: [[1.9, 0, -0.8], [3.6, 0, 2.6], [8, 0, 2.6]] };
 }
 function colocarPunto() {
   const [x, y, z] = refugio().base;
   punto.position.set(x, y + 0.04, z);
-  punto.rotation.z = escenario === 'quebrada' ? -Math.atan2(3.6, 4.5) : 0;
 }
 function reiniciarPersonas() {
   for (const p of [...PERSONAS, movil]) {
@@ -631,6 +652,7 @@ function contar() {
   marcador.classList.toggle('salvos', aSalvo === gente.length);
 }
 let avisadas = null; // segundo en que sonó la alarma
+let todosASalvo = null; // segundo en que llegaron todas las familias avisadas
 function moverPersonas(dt) {
   if (!sonando) {
     if (avisadas !== null) reiniciarPersonas();
@@ -643,17 +665,17 @@ function moverPersonas(dt) {
     if (reloj.elapsedTime - avisadas < 0.8 + p.i * 0.7) return; // cada una tarda en reaccionar
     const destino = [base[0] + 0.3, base[1], base[2] + 0.75];
     p.camino ??= p.fuera
-      ? [...(escenario === 'quebrada' ? [[-3.4, 0, 2.6]] : [[3.6, 0.02, 3.6]]), destino]
+      ? [...(escenario === 'quebrada' ? [[-3.4, 0, 2.6]] : [[3.6, 0.02, 2.6], [8, 0.02, 2.6]]), destino]
       : [
       ...(p.inicio[1] > 1 ? [[-1.3, 2.28, 1.2], [0.7, 0.08, 1.2]] : []),
       [0.6, 0.08, -0.8],
       ...ruta,
-      [base[0] + ((p.i % 3) - 1) * 0.55, base[1] - ((p.i % 3) - 1) * (escenario === 'quebrada' ? 0.44 : 0), base[2] + (p.i > 2 ? 0.55 : -0.1)],
+      [base[0] + ((p.i % 3) - 1) * 0.55, base[1], base[2] + (p.i > 2 ? 0.55 : -0.1)],
     ];
     const meta = p.camino[p.tramo];
     if (!meta) return;
     const paso = new THREE.Vector3(...meta).sub(p.g.position);
-    const avance = 2.6 * dt;
+    const avance = (escenario === 'ladera' ? 3.6 : 2.6) * dt; // el refugio de la ladera queda lejos
     if (paso.length() <= avance) {
       p.g.position.set(...meta);
       p.tramo += 1;
@@ -796,7 +818,7 @@ function revisarAlarma() {
   const activa = causas.length > 0;
   if (activa) {
     const causa = causas.map((t) => SENSORES[t].nombre.toLowerCase()).join(', ');
-    const texto = escenario === 'quebrada' && valores.water_level >= 100 ? 'El agua está entrando a la casa'
+    const texto = escenario === 'quebrada' && valores.water_level >= 100 && todosASalvo !== null ? 'El agua está entrando a la casa'
       : escenario === 'ladera' && deslizado > 0.15 ? 'La tierra se está deslizando'
         : 'Sal de la casa y ve a un lugar seguro';
     aviso.textContent = `🚨 ALARMA · ${texto} (${causa})`;
@@ -833,7 +855,7 @@ document.getElementById('interior').addEventListener('click', (e) => {
     pared.material.needsUpdate = true;
     pared.castShadow = !dentro;
   }
-  camara.position.set(...(dentro ? [6, 7, 8.5] : [9, 10, 16]));
+  camara.position.set(...(dentro ? [6, 7, 8.5] : ESCENARIOS[escenario].camara));
   controles.target.set(dentro ? -0.5 : 0, 1, 0);
 });
 
@@ -883,13 +905,14 @@ const estado = document.getElementById('estado');
 async function leer() {
   if (!enVivo) return;
   try {
-    const respuesta = await fetch('/api/lecturas', { cache: 'no-store' });
+    const casaLeida = escenario;
+    const respuesta = await fetch(`/api/lecturas?punto=${ESCENARIOS[casaLeida].punto}`, { cache: 'no-store' });
     if (!respuesta.ok) {
       if (enVivo) estado.textContent = '⚠️ No hay conexión con Monitoreo. Enciende Docker.';
       return;
     }
     const { readings } = await respuesta.json();
-    if (!enVivo) return;
+    if (!enVivo || casaLeida !== escenario) return;
     const vistos = new Set();
     for (const { type, value } of readings) { // vienen de la más nueva a la más antigua
       if (!SENSORES[type] || vistos.has(type)) continue;
@@ -929,6 +952,7 @@ const reloj = new THREE.Clock();
 
 const barrio = crearBarrio({ escena, yeso, tejas });
 const interior = crearInterior({ casa, piso2 });
+const vecinos = crearVecinos({ escena, camara, lienzo, casa, casas: barrio.casas, punto, persona, principal: () => ESCENARIOS[escenario] });
 const ambiente = crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, desborde, sirena, arbol });
 
 sol.shadow.bias = -0.0004;
@@ -940,14 +964,17 @@ function cuadro() {
   for (const tipo in valores) mostrados[tipo] += (valores[tipo] - mostrados[tipo]) * suave;
 
   const alto = Math.max(0.05, 1.6 * Math.min(mostrados.water_level, 100) / 100);
-  const inundacion = (Math.max(0, Math.min(mostrados.water_level, 130) - 100) / 30) * 0.9;
+  // En la demostración el agua espera unos segundos tras la alarma, para que se vea la salida.
+  const margen = todosASalvo === null ? 0 : Math.min(Math.max((reloj.elapsedTime - todosASalvo - 1) / 3, 0), 1);
+  const inundacion = (Math.max(0, Math.min(mostrados.water_level, 130) - 100) / 30) * 0.9 * margen;
   desborde.scale.y = Math.max(inundacion, 0.001);
   desborde.position.y = inundacion / 2;
   agua.scale.y = alto;
   agua.position.y = -1.6 + alto / 2;
   desborde.visible = inundacion > 0.01;
   suelo.material.color.lerpColors(colorSeco, colorMojado, Math.min(mostrados.soil_moisture / 100, 1));
-  casa.rotation.z = -THREE.MathUtils.degToRad(Math.min(mostrados.inclination, 5) * 2.5);
+  // La casa se inclina por lo que mide el sensor y, además, cuando la tierra la empuja.
+  casa.rotation.z = -THREE.MathUtils.degToRad(Math.max(Math.min(mostrados.inclination, 5) * 2.5, deslizado * 9, inundacion * 7));
   dibujarFisura(mostrados.crack);
   moverTierra(dt);
   moverPersonas(dt);
@@ -980,13 +1007,18 @@ function cuadro() {
   vidrio.emissiveIntensity = tormenta > 0.3 ? 0.55 : 0.05;
   const turbio = Math.min(Math.max((mostrados.water_level - 30) / 60, 0), 1);
   agua.material.color.lerpColors(AGUA_CLARA, AGUA_TURBIA, turbio);
-  desborde.material.color.copy(agua.material.color);
+  desborde.material.color.copy(agua.material.color).lerp(AZUL_INUNDACION, 0.65);
   ondas.offset.y -= dt * (0.08 + turbio * 0.35);
   ondas.offset.x = Math.sin(reloj.elapsedTime * 0.8) * 0.03;
+  ondasLejos.offset.copy(ondas.offset);
 
   ambiente(dt, { tormenta, rayo, destello });
   barrio(dt, { lluviaMm: mostrados.rain, tormenta, inundacion });
   interior(dt, { inundacion, dosPisos: pisos === 2 });
+  const vecinosListos = vecinos(dt, { sonando, inundacion, deslizado, escenario, pisos, fisura: mostrados.crack });
+  // El agua y la tierra esperan a que las familias avisadas lleguen (con un máximo, por si acaso).
+  if (!sonando || avisadas === null) todosASalvo = null;
+  else if ((vecinosListos && habitantes().every((p) => p.camino && p.tramo === p.camino.length)) || reloj.elapsedTime - avisadas > 40) todosASalvo ??= reloj.elapsedTime;
 
   controles.update();
   renderer.render(escena, camara);
@@ -1020,11 +1052,16 @@ async function enviar() {
   // Cada casa lleva solo los sensores que necesita según su riesgo.
   const datos = Object.fromEntries(ESCENARIOS[escenario].sensores.map((tipo) =>
     [tipo, tipo === 'water_level' ? (valores[tipo] / 100) * DESBORDE_METROS : valores[tipo]]));
+  // Las vecinas con Centinela están en la misma zona: miden casi lo mismo y envían con su propio punto.
+  const casasQueEnvian = [[ESCENARIOS[escenario].punto, 1], ['demo-point-3', 0.92], ['demo-point-4', 1.06]];
   try {
-    const respuesta = await fetch('/api/enviar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(datos) });
-    if (!respuesta.ok) throw new Error(respuesta.status);
-    const { sent } = await respuesta.json();
-    envio.textContent = `📡 ${sent} lecturas enviadas · ${new Date().toLocaleTimeString('es-EC')}`;
+    const enviadas = await Promise.all(casasQueEnvian.map(async ([punto, factor]) => {
+      const lecturas = Object.fromEntries(Object.entries(datos).map(([tipo, v]) => [tipo, Math.round(v * factor * 100) / 100]));
+      const respuesta = await fetch('/api/enviar', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ punto, ...lecturas }) });
+      if (!respuesta.ok) throw new Error(respuesta.status);
+      return (await respuesta.json()).sent;
+    }));
+    envio.textContent = `📡 ${enviadas.reduce((a, b) => a + b, 0)} lecturas de ${enviadas.length} casas · ${new Date().toLocaleTimeString('es-EC')}`;
   } catch {
     envio.textContent = '⚠️ No se pudo enviar. Revisa Docker y reinicia la maqueta (npm start).';
   }
