@@ -2,7 +2,7 @@
 
 Formato de los eventos que viajan por RabbitMQ entre los servicios.
 
-Monitoreo ya publica `LecturaRegistrada`. Alertas e IA todavía no la leen.
+Monitoreo ya publica `LecturaRegistrada` y Alertas ya la lee. La IA todavía no.
 
 ## Reglas para todos los eventos
 
