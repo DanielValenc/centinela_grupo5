@@ -4,6 +4,8 @@ Tu casa te avisa. Centinela vigila las viviendas las 24 horas con sensores y una
 
 > Proyecto final de Dispositivos Móviles · Ingeniería en Sistemas de Información · Universidad Central del Ecuador · Grupo 5
 
+**Demostración:** mira la [maqueta 3D](#maqueta-3d) y cómo ejecutarla.
+
 ## Enfoque actual
 
 Los avisos de riesgo llegan a la ciudad, no a cada casa, y el daño avanza sin que la familia lo note. Centinela cuida la seguridad de la vivienda ante deslizamientos, aluviones, inundaciones, desborde de ríos y alcantarillas, y obras cercanas.
