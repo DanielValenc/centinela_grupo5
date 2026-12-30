@@ -1,8 +1,9 @@
-import { Module } from '@nestjs/common';
-import { EVENT_PUBLISHER } from './application/ports/event-publisher.port';
+import { Logger, Module } from '@nestjs/common';
+import { EVENT_PUBLISHER, EventPublisherPort } from './application/ports/event-publisher.port';
 import { READING_REPOSITORY, ReadingRepositoryPort } from './application/ports/reading.repository.port';
 import { GetMonitoringPointStatusUseCase } from './application/use-cases/get-monitoring-point-status.use-case';
 import { IngestReadingUseCase } from './application/use-cases/ingest-reading.use-case';
+import { OverflowHeight } from './domain/value-objects/overflow-height';
 import { loadMonitoringConfig, MONITORING_CONFIG, MonitoringConfig } from './infrastructure/config/monitoring.config';
 import { RabbitMqEventPublisher } from './infrastructure/messaging/rabbitmq-event-publisher';
 import { MqttReadingSubscriber } from './infrastructure/mqtt/mqtt-reading.subscriber';
@@ -32,8 +33,14 @@ import { ReadingConsumer } from './interfaces/mqtt/reading.consumer';
     },
     {
       provide: IngestReadingUseCase,
-      useFactory: (readings: ReadingRepositoryPort) => new IngestReadingUseCase(readings),
-      inject: [READING_REPOSITORY],
+      useFactory: (readings: ReadingRepositoryPort, events: EventPublisherPort, config: MonitoringConfig) =>
+        new IngestReadingUseCase(
+          readings,
+          events,
+          new OverflowHeight(config.overflowHeightMeters),
+          new Logger(IngestReadingUseCase.name),
+        ),
+      inject: [READING_REPOSITORY, EVENT_PUBLISHER, MONITORING_CONFIG],
     },
     {
       provide: GetMonitoringPointStatusUseCase,

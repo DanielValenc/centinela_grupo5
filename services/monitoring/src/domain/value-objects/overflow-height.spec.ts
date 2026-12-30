@@ -26,7 +26,11 @@ describe("OverflowHeight", () => {
     });
 
     it("1.6 meters -> 80%", () => {
-      expect(height.toPercentage(1.6)).toBeCloseTo(80);
+      expect(height.toPercentage(1.6)).toBe(80);
+    });
+
+    it("0.57 meters -> 28.5%, rounded to 2 decimals", () => {
+      expect(height.toPercentage(0.57)).toBe(28.5);
     });
   });
 });

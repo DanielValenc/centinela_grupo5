@@ -14,7 +14,12 @@ Recibe las lecturas de los sensores por MQTT, las guarda en PostgreSQL y expone 
 - Si RabbitMQ no está disponible, el servicio arranca igual y reintenta cada 5 segundos.
 - Si no hay conexión, `publish` falla: quien publica decide qué hacer con el error.
 
-Todavía no se publican las lecturas; eso es otra tarea.
+### Publicación de las lecturas
+
+Cada lectura se guarda primero y después se publica como `LecturaRegistrada`.
+
+- El nivel de agua se guarda en metros y se publica en porcentaje de la altura de desborde (`OVERFLOW_HEIGHT_METERS`).
+- Si falla el envío, la lectura no se pierde: queda guardada y se escribe un error en el log. El evento no se reenvía.
 
 ## Pruebas
 
