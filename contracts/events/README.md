@@ -2,7 +2,7 @@
 
 Formato de los eventos que viajan por RabbitMQ entre los servicios.
 
-El contrato de `LecturaRegistrada` ya está definido, pero los servicios todavía no lo usan.
+Monitoreo ya publica `LecturaRegistrada` y Alertas ya la lee. La IA todavía no.
 
 ## Reglas para todos los eventos
 
@@ -50,7 +50,7 @@ La publica Monitoreo por cada lectura guardada. La reciben Alertas e IA.
 
 ### Diferencia con las lecturas por MQTT
 
-En las [lecturas por MQTT](../readings/README.md), el sensor envía el nivel de agua en metros. En este evento va en porcentaje de la altura de desborde.
+En las [lecturas por MQTT](../readings/README.md), el sensor envía el nivel de agua en metros. En este evento va en porcentaje de la altura de desborde, redondeado a 2 decimales.
 
 Por ejemplo, 0,8 metros con una altura de desborde de 2 metros es 40 %.
 

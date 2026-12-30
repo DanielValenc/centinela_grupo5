@@ -3,6 +3,7 @@ import { basename, join } from 'node:path';
 import { ReadingRepositoryPort } from '../../application/ports/reading.repository.port';
 import { IngestReadingUseCase } from '../../application/use-cases/ingest-reading.use-case';
 import { MEASUREMENT_TYPES } from '../../domain/value-objects/measurement-type';
+import { OverflowHeight } from '../../domain/value-objects/overflow-height';
 import { MqttReadingSubscriber } from '../../infrastructure/mqtt/mqtt-reading.subscriber';
 import { ReadingConsumer } from './reading.consumer';
 
@@ -13,7 +14,13 @@ const exampleFiles = readdirSync(EXAMPLES_DIR).filter((file) => file.endsWith('.
 function createConsumer() {
   const save = jest.fn<Promise<void>, Parameters<ReadingRepositoryPort['save']>>().mockResolvedValue();
   const repository: ReadingRepositoryPort = { save, findRecent: jest.fn() };
-  const consumer = new ReadingConsumer({} as MqttReadingSubscriber, new IngestReadingUseCase(repository));
+  const useCase = new IngestReadingUseCase(
+    repository,
+    { publish: jest.fn().mockResolvedValue(undefined) },
+    new OverflowHeight(2),
+    { error: jest.fn() },
+  );
+  const consumer = new ReadingConsumer({} as MqttReadingSubscriber, useCase);
   return { consumer, save };
 }
 

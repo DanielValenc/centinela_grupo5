@@ -32,7 +32,7 @@ Un JSON con estos cuatro campos:
 - Los límites son de ejemplo, por validar con un experto. Por ahora son solo documentación; los usará el servicio de Alertas.
 - `inclination` y `crack` se comparan por su diferencia con la línea base. `soil_moisture`, `rain` y `water_level` se comparan por su valor.
 - En `inclination` el signo indica el sentido, y la diferencia se compara sin signo.
-- Los límites de `water_level` son un porcentaje de la altura de desborde, pero el sensor envía metros y Monitoreo los guarda en metros. La conversión a porcentaje todavía no existe.
+- Los límites de `water_level` son un porcentaje de la altura de desborde, pero el sensor envía metros y Monitoreo los guarda en metros. Monitoreo los convierte a porcentaje al publicar el evento [`LecturaRegistrada`](../events/README.md).
 
 ## Ejemplos y pruebas
 
