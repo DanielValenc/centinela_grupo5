@@ -17,14 +17,22 @@ const FOLDERS = [['/three/', join(ROOT, 'node_modules', 'three', sep)], ['/', jo
 // ---------- Envío al sistema, igual que el simulador ----------
 const SENSORS = ['water_level', 'rain', 'soil_moisture', 'inclination', 'crack'];
 const ENV_FILE = process.env.CENTINELA_ENV ?? join(ROOT, '..', '.env');
-let broker = null;
+let conexion = null;
 
 // Usa el usuario MQTT del simulador, leído del .env del proyecto: no se copia a esta carpeta.
-async function connectBroker() {
-  if (broker) return broker;
+// Varias casas envían a la vez: todas comparten una sola conexión.
+function connectBroker() {
+  conexion ??= abrirBroker().catch((error) => {
+    conexion = null;
+    throw error;
+  });
+  return conexion;
+}
+
+async function abrirBroker() {
   const env = Object.fromEntries((await readFile(ENV_FILE, 'utf8')).split(/\r?\n/)
     .map((line) => /^\s*([A-Z_]+)\s*=\s*"?([^"#]*?)"?\s*$/.exec(line)).filter(Boolean).map((m) => [m[1], m[2]]));
-  broker = mqtt.connect(process.env.MQTT_URL ?? 'mqtt://localhost:1883', {
+  const broker = mqtt.connect(process.env.MQTT_URL ?? 'mqtt://localhost:1883', {
     username: env.SIMULATOR_MQTT_USERNAME,
     password: env.SIMULATOR_MQTT_PASSWORD,
     clientId: `centinela-maqueta-${process.pid}`,
