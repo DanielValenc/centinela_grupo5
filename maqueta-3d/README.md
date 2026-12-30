@@ -36,11 +36,20 @@ Vista 3D de la casa de prueba, conectada a las lecturas del simulador.
 - Una persona fuera de casa recibe el aviso en el celular (simulado) y va a la zona segura en vez de volver.
 - Es una animación para explicar el objetivo; no mide tiempos reales de evacuación.
 
+## Dos casas
+
+Cada escenario es una casa con su propio punto de monitoreo, así los datos no se mezclan:
+
+| Casa | Punto |
+|---|---|
+| María, junto a la quebrada | `demo-point-1` |
+| Carlos, en la ladera | `demo-point-2` |
+
 ## Envío automático
 
 Viene activado (**📡 Envío automático**). Al mover un sensor o simular la tormenta, la maqueta publica en MQTT los sensores de la casa elegida
 (quebrada: agua, lluvia y fisura; ladera: lluvia, humedad, inclinación y fisura)
-(`centinela/points/demo-point-1/readings`), igual que el simulador, y Monitoreo los guarda.
+(`centinela/points/{punto}/readings`), igual que el simulador, y Monitoreo los guarda.
 
 - Solo envía en "Probar a mano" o "Simular tormenta".
 - Usa el usuario del simulador, leído del `.env` de la carpeta principal.
