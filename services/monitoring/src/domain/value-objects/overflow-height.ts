@@ -13,9 +13,10 @@ export class OverflowHeight {
   }
 
   /**
-   * Convierte una lectura en metros a porcentaje de la altura de desborde.
+   * Convierte una lectura en metros a porcentaje de la altura de desborde, con 2 decimales.
    */
   toPercentage(measuredMeters: number): number {
-    return (measuredMeters / this.meters) * 100;
+    const percentage = (measuredMeters / this.meters) * 100;
+    return Math.round(percentage * 100) / 100;
   }
 }
