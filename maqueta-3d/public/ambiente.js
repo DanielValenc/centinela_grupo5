@@ -56,7 +56,6 @@ export function crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, de
     tramo(6, 9, z1, z2);
   }
   agua.scale.z = fondo.scale.z = relleno3.scale.z = 10; // la quebrada continúa
-  desborde.scale.z = 2.5;
   ladera.scale.z = 4;
   ladera.position.z = -24;
 
@@ -81,6 +80,7 @@ export function crearAmbiente({ escena, agua, fondo, relleno3, ladera, suelo, de
     const z = Math.sin(angulo) * radio;
     if ((x > 2 && x < 7) || (x < -3 && x > -9)) continue; // ni en la quebrada ni en la ladera
     if (LOTES.some(([cx, cz]) => Math.hypot(x - cx, z - cz) < 3)) continue; // ni sobre las casas
+    if (Math.hypot(x - 19.5, z - 2.6) < 3.8) continue; // ahí va el refugio de la ladera
     arbol(x, z, 0.8 + azar() * 0.8);
   }
 
