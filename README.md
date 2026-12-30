@@ -205,17 +205,63 @@ Ese mismo comando lo empieza de nuevo.
 Vista en el navegador que hace de sensores y muestra qué pasa en una inundación y en un deslizamiento, con casas
 que tienen Centinela y casas que no. Envía sus lecturas por MQTT y Monitoreo las guarda.
 
-Con el proyecto levantado, apaga el simulador para no mezclar datos y abre la maqueta:
+#### Qué necesitas
 
-```bash
-docker compose stop simulator
-cd maqueta-3d
-npm install
-npm start
-```
+- Docker abierto y el archivo `.env` de la carpeta principal (ver [Cómo levantar el proyecto](#cómo-levantar-el-proyecto)).
+- [Node.js](https://nodejs.org) 20 o superior. El resto del proyecto corre en Docker, pero la maqueta usa Node.
+- Un navegador actual.
 
-Entra en http://localhost:5180 y pulsa **Simular tormenta**. La alarma y los colores son de demostración: el sistema
-todavía no calcula el riesgo. Más detalle en [maqueta-3d/README.md](maqueta-3d/README.md).
+#### Ejecutarla
+
+1. En la carpeta principal del proyecto, levanta los servicios y apaga el simulador para no mezclar datos:
+
+   ```bash
+   docker compose up -d --build
+   docker compose stop simulator
+   ```
+
+2. Entra en la carpeta de la maqueta, instala (solo la primera vez) y enciéndela:
+
+   ```bash
+   cd maqueta-3d
+   npm install
+   npm start
+   ```
+
+3. Cuando diga `Maqueta en http://localhost:5180`, abre esa dirección.
+
+#### Usarla
+
+1. Elige **Junto a la quebrada** o **En ladera**, y 1 o 2 pisos.
+2. Pulsa **▶ Simular tormenta**, o **Probar a mano** y mueve los sensores.
+3. Gira con el mouse, acerca con la rueda y pulsa una casa para ver su dueño y sus sensores.
+
+Deja abierta una sola pestaña de la maqueta: dos a la vez envían datos mezclados.
+
+#### Ver los datos que llegan
+
+- Guardados en Monitoreo: http://localhost:3002/monitoring-points/demo-point-1/status?limit=5
+  (María; `demo-point-2` Carlos, `demo-point-3` Lucía, `demo-point-4` Rosa).
+- En vivo por MQTT, desde la carpeta principal:
+
+  ```bash
+  docker compose exec mosquitto sh -c 'mosquitto_sub -v -u $MONITORING_MQTT_USERNAME -P $MONITORING_MQTT_PASSWORD -t centinela/points/+/readings'
+  ```
+
+#### Apagarla
+
+`Ctrl + C` en la terminal de la maqueta. Para volver a usar el proyecto con el simulador: `docker compose start simulator`.
+
+#### Si algo falla
+
+| Qué pasa | Qué hacer |
+|---|---|
+| `EADDRINUSE` al encender | Ya hay una maqueta abierta en otra terminal: apágala con `Ctrl + C` |
+| "No hay conexión con Monitoreo" | Abre Docker y ejecuta `docker compose up -d` |
+| "sin conexión con Mosquitto" | Revisa que exista el `.env` y que `mosquitto` esté encendido |
+
+La alarma y los colores son de demostración: el sistema todavía no calcula el riesgo. Más detalle en
+[maqueta-3d/README.md](maqueta-3d/README.md).
 
 ### Servicios y puertos
 
